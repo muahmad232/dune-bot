@@ -7,7 +7,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import sys
 from pathlib import Path
+
+# Add the 'backend' directory to sys.path so we can import 'app' and 'ingestion' modules
+backend_dir = Path(__file__).resolve().parent.parent
+sys.path.append(str(backend_dir))
 
 from supabase import create_client
 
