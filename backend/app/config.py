@@ -56,15 +56,11 @@ class Settings(BaseSettings):
     # ── App ───────────────────────────────────────────────────
     log_level: str = Field(default="INFO")
     app_env: str = Field(default="development")
-    cors_origins: list[str] = Field(default=["http://localhost:3000"])
+    cors_origins: str = Field(default="http://localhost:3000")
 
-    @field_validator("cors_origins", mode="before")
-    @classmethod
-    def parse_cors(cls, v):
-        """Accept comma-separated string OR a real list."""
-        if isinstance(v, str):
-            return [origin.strip() for origin in v.split(",") if origin.strip()]
-        return v
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
     @field_validator("groq_temperature")
     @classmethod
