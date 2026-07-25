@@ -39,19 +39,19 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     We store them on `app_state` (a simple namespace) so services can import
     them without circular dependency issues.
     """
-    logger.info("🚀 Starting Dune Chatbot API...")
+    logger.info("Starting Dune Chatbot API...")
 
     # Load embedding model (ONNX for CPU speed)
     logger.info(f"Loading embedding model: {settings.embed_model}")
     from sentence_transformers import SentenceTransformer
     app_state.embedder = SentenceTransformer(settings.embed_model, backend="onnx")
-    logger.info("✅ Embedding model ready")
+    logger.info("Embedding model ready")
 
     # Load cross-encoder reranker
     logger.info(f"Loading reranker: {settings.reranker_model}")
     from sentence_transformers import CrossEncoder
     app_state.reranker = CrossEncoder(settings.reranker_model)
-    logger.info("✅ Reranker ready")
+    logger.info("Reranker ready")
 
     # Initialize Supabase client
     logger.info("Connecting to Supabase...")
@@ -61,9 +61,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         settings.supabase_service_key,
         options=ClientOptions(schema="dune_rag")
     )
-    logger.info("✅ Supabase connected")
+    logger.info("Supabase connected")
 
-    logger.info("🏜️  Dune Oracle is ready. The spice must flow.")
+    logger.info("Dune Oracle is ready. The spice must flow.")
     yield
 
     # Cleanup (FastAPI handles this on shutdown signal)
