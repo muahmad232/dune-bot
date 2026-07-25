@@ -29,17 +29,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-# ──────────────────────────────────────────────
-# App State: models loaded once at startup
-# ──────────────────────────────────────────────
-
-class AppState:
-    embedder = None
-    reranker = None
-    supabase_client = None
-
-
-app_state = AppState()
+from app.state import app_state
 
 
 @asynccontextmanager
@@ -102,7 +92,7 @@ app = FastAPI(
 # CORS — allow frontend origins defined in settings
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=settings.cors_origins_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

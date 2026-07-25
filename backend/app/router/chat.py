@@ -24,7 +24,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 
 from app.config import get_settings
-from app.main import app_state
+from app.state import app_state
 from app.models.schemas import ChatRequest, ChatResponse, SourceReference
 from app.services import (
     context_builder,
