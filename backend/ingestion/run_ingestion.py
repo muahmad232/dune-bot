@@ -93,10 +93,20 @@ def ingest_books(
     pdf_files = list(books_dir.glob("*.pdf"))
     logger.info(f"Found {len(pdf_files)} PDFs.")
     
-    # We will try to extract book number from filename if possible, else just assign sequentially
-    for idx, pdf_path in enumerate(pdf_files):
-        book_number = idx + 1 # simplistic approach
-        logger.info(f"Processing Book {book_number}: {pdf_path.name}")
+    # Map book titles to their chronological order in the series
+    BOOK_ORDER = {
+        "Dune": 1,
+        "Dune Messiah": 2,
+        "Children of Dune": 3,
+        "God Emperor of Dune": 4,
+        "Heretics of Dune": 5,
+        "Chapterhouse_ Dune": 6,
+    }
+    
+    for pdf_path in pdf_files:
+        book_title = processor._clean_filename(pdf_path.name)
+        book_number = BOOK_ORDER.get(book_title, 99) # 99 for unknown
+        logger.info(f"Processing Book {book_number} ({book_title}): {pdf_path.name}")
         
         db_chunks = []
         db_quotes = []
