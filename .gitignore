@@ -1,0 +1,73 @@
+# ============================
+# Dune Chatbot — .gitignore
+# ============================
+
+# ---------- Sensitive / Large Files ----------
+# Books directory (PDFs are large and copyrighted)
+backend/books/
+books/
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+backend/.venv/
+
+# ---------- Jupyter / Data Science ----------
+.ipynb_checkpoints/
+*.ipynb
+
+# ---------- Testing ----------
+.pytest_cache/
+.coverage
+htmlcov/
+*.xml
+
+# ---------- Supabase local dev ----------
+supabase/.temp/
+supabase/logs/
+
+# ---------- Ingestion Artifacts ----------
+# Raw scraped data (regenerate from ingestion scripts)
+backend/ingestion/data/
+backend/ingestion/cache/
+*.jsonl.bak
+
+# ---------- IDE / OS ----------
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Docker ----------
+*.env.docker
+
+# ---------- Logs ----------
+*.log
+logs/

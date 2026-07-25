@@ -1,0 +1,47 @@
+# ============================================================
+# Dune Chatbot — Python Dependencies
+# Backend: FastAPI + ingestion pipeline
+# Pinned to ranges for reproducibility
+# ============================================================
+
+# --- Web Framework ---
+fastapi>=0.111.0,<0.115.0
+uvicorn[standard]>=0.29.0,<0.32.0
+python-multipart>=0.0.9          # for form data
+
+# --- Configuration ---
+pydantic>=2.7.0,<3.0.0
+pydantic-settings>=2.3.0,<3.0.0
+python-dotenv>=1.0.0
+
+# --- Supabase ---
+supabase>=2.4.0,<3.0.0          # supabase-py client
+httpx>=0.27.0                   # async HTTP (used by supabase-py)
+
+# --- Embeddings + Reranker ---
+sentence-transformers>=3.0.0,<4.0.0
+# ONNX runtime for 3-5x faster CPU inference on HF Spaces
+optimum[onnxruntime]>=1.20.0
+torch>=2.3.0,<3.0.0             # CPU-only build (see Dockerfile for --index-url)
+
+# --- LLM: Groq ---
+groq>=0.9.0,<1.0.0
+
+# --- PDF Processing ---
+pdfplumber>=0.11.0,<0.12.0
+pymupdf>=1.24.0,<2.0.0          # fallback PDF parser (fitz)
+
+# --- Wiki / Text Parsing ---
+mwparserfromhell>=0.6.6         # MediaWiki wikitext parser
+requests>=2.32.0,<3.0.0
+aiohttp>=3.9.0,<4.0.0           # async HTTP for wiki scraper
+
+# --- NLP: Sentence boundary detection ---
+spacy>=3.7.0,<4.0.0
+# Note: after install, run: python -m spacy download en_core_web_sm
+
+# --- Utilities ---
+tqdm>=4.66.0                    # progress bars for ingestion
+tiktoken>=0.7.0                 # token counting (cl100k_base for approximation)
+tenacity>=8.3.0                 # retry logic with exponential backoff
+numpy>=1.26.0,<2.0.0

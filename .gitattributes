@@ -1,0 +1,9 @@
+# Normalize line endings: all text files stored as LF in git
+* text=auto eol=lf
+
+# Binary files — never touch line endings
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.whl   binary
