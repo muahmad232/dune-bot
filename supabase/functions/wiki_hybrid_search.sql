@@ -71,7 +71,7 @@ BEGIN
             (
                 COALESCE(1.0 / (rrf_k + s.rank), 0.0) +
                 COALESCE(1.0 / (rrf_k + k.rank), 0.0)
-            )                   AS score,
+            )::FLOAT            AS score,
             s.rank::INT         AS sem_rank,
             k.rank::INT         AS kw_rank
         FROM semantic s

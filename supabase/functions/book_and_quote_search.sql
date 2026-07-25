@@ -60,7 +60,7 @@ BEGIN
             (
                 COALESCE(1.0 / (rrf_k + s.rank), 0.0) +
                 COALESCE(1.0 / (rrf_k + k.rank), 0.0)
-            ) AS score
+            )::FLOAT AS score
         FROM semantic s
         FULL OUTER JOIN keyword k ON s.id = k.id
         ORDER BY score DESC
@@ -150,7 +150,7 @@ BEGIN
             (
                 COALESCE(1.0 / (rrf_k + s.rank), 0.0) +
                 COALESCE(1.0 / (rrf_k + k.rank), 0.0)
-            ) AS score
+            )::FLOAT AS score
         FROM semantic s
         FULL OUTER JOIN keyword k ON s.id = k.id
         ORDER BY score DESC
