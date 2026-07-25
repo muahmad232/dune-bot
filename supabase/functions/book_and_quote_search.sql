@@ -3,6 +3,8 @@
 -- Searches book_chunks + quotes table
 -- ============================================================
 
+SET search_path TO dune_rag, public;
+
 CREATE OR REPLACE FUNCTION book_hybrid_search(
     query_text        TEXT,
     query_embedding   VECTOR(384),

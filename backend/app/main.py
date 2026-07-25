@@ -65,9 +65,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     # Initialize Supabase client
     logger.info("Connecting to Supabase...")
-    from supabase import create_client
+    from supabase import create_client, ClientOptions
     app_state.supabase_client = create_client(
-        settings.supabase_url, settings.supabase_service_key
+        settings.supabase_url, 
+        settings.supabase_service_key,
+        options=ClientOptions(schema="dune_rag")
     )
     logger.info("✅ Supabase connected")
 

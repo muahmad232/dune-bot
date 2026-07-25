@@ -156,7 +156,13 @@ def ingest_books(
 async def main():
     logger.info("Initializing Ingestion Pipeline...")
     
-    supabase = create_client(settings.supabase_url, settings.supabase_service_key)
+    from supabase import ClientOptions
+    
+    supabase = create_client(
+        settings.supabase_url, 
+        settings.supabase_service_key,
+        options=ClientOptions(schema="dune_rag")
+    )
     uploader = SupabaseUploader(supabase)
     
     wiki_chunker = Chunker(target_tokens=400, overlap_tokens=50)

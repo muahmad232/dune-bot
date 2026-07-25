@@ -4,6 +4,8 @@
 -- Fused via Reciprocal Rank Fusion (RRF)
 -- ============================================================
 
+SET search_path TO dune_rag, public;
+
 CREATE OR REPLACE FUNCTION wiki_hybrid_search(
     query_text        TEXT,
     query_embedding   VECTOR(384),

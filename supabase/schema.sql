@@ -4,10 +4,16 @@
 -- ============================================================
 
 -- ----------------------------------------
--- EXTENSIONS
+-- EXTENSIONS (created in public)
 -- ----------------------------------------
-CREATE EXTENSION IF NOT EXISTS vector;       -- pgvector: HNSW semantic search
-CREATE EXTENSION IF NOT EXISTS pg_trgm;      -- Trigram: fuzzy entity name matching
+CREATE EXTENSION IF NOT EXISTS vector SCHEMA public;
+CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA public;
+
+-- ----------------------------------------
+-- SCHEMA SETUP
+-- ----------------------------------------
+CREATE SCHEMA IF NOT EXISTS dune_rag;
+SET search_path TO dune_rag, public;
 
 -- ----------------------------------------
 -- ENUM TYPES
