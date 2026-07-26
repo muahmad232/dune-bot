@@ -187,9 +187,13 @@ async def entrypoint(ctx: JobContext) -> None:
             temperature=0.3,
         ),
 
-        # Text-to-Speech — Groq Orpheus (uses existing Groq key, no new service)
+        # Text-to-Speech — Groq Orpheus
+        # NOTE: First-time use requires accepting terms at:
+        # https://console.groq.com/playground?model=canopylabs%2Forpheus-v1-english
+        # Valid voices: autumn, diana, hannah, austin, daniel, troy
         tts=groq_plugin.TTS(
             model="canopylabs/orpheus-v1-english",
+            voice="daniel",   # deep, measured voice — suits the Dune lore tone
             api_key=settings.groq_api_key,
         ),
     )
