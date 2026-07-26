@@ -1,0 +1,82 @@
+[
+  {
+    "question": "What is the reading order for Frank Herbert's original Dune books?",
+    "intent_detected": "FACTUAL_WIKI",
+    "chunks_retrieved_count": 30,
+    "chunks_used_count": 5,
+    "answer": "Well met, traveler.  \nThe canonical sequence of Frank Herbert\u2019s original Dune novels, in order of publication, is:\n\n1. **Dune** (1965)  \n2. **Dune Messiah** (1969)  \n3. **Children of Dune** (1976)  \n4. **God Emperor of Dune** (1981)  \n5. **Heretics of Dune** (1984)  \n6. **Chapterhouse: Dune** (1985)  \n\n*Dune\u202f7* remains unpublished, and works such as *The Road to Dune* (1985) and *Songs of Muad\u2019dib* (1992) are companion pieces rather than part of the core narrative.  \n\nMay your path lead safely across the dunes.",
+    "context_sample": "[SOURCE: Dune Wiki \u2014 \"Canon\"]\nThis guide represents a complete list of Dune's various canons and how they are prioritized on this wiki. If you are unsure which canon a work belongs to, please consult this guide. Tier 1 Original Dune 750px The \"core\" canon, comprised of Frank Herbert's original six books written from 1965 to 1985, a short story, and notes for a proposed Dune 7. This includes illustrations from Original Dune novels published before and after Herbert's death, as well as artwork com..."
+  },
+  {
+    "question": "Who is Paul Atreides?",
+    "intent_detected": "FACTUAL_WIKI",
+    "chunks_retrieved_count": 30,
+    "chunks_used_count": 5,
+    "answer": "The spice must flow.\n\nPaul Atreides is the central figure of Frank Herbert\u2019s Dune saga. He is:\n\n- The son of Duke Leto Atreides I and his concubine, Lady\u202fJessica.  \n- The brother of Alia Atreides.  \n- The last Duke of House Atreides, the leader of the Fremen, and the first Atreides Emperor.  \n- Known by many names: Muad\u2019Dib, Usul, and The Preacher.  \n- The Kwisatz Haderach, the powerful prescient being sought by the Bene\u202fGesserit.  \n- Raised on Caladan under the guidance of Thufir\u202fHawat, Gurney\u202fHalleck, and Duncan\u202fIdaho, he was groomed to inherit House Atreides.  \n- After his father\u2019s death and the exile of House Atreides, he becomes a leader among the Fremen of Arrakis, ultimately seizing control of the spice and the galaxy as Emperor.  \n- He marries Irulan\u202fCorrino to secure his position in the Landsraad, while maintaining a deep bond with Chani\u202fKynes, with whom he has many children.\n\nMay your path lead safely across the dunes.",
+    "context_sample": "[SOURCE: Dune Wiki \u2014 \"Paul Atreides/2001 game\"]\nPaul Atreides was the son of Duke Leto Atreides and his concubine Lady Jessica and the brother of Alia Atreides. Biography To be added Gallery Appearances Frank Herbert's Dune References 2001 game 2001 game 2001 game\n\n---\n\n[SOURCE: Dune Wiki \u2014 \"Paul Atreides/1984 film\"]\nPaul Atreides was the son of Duke Leto Atreides and his concubine, Lady Jessica and the brother of Alia. Biography To be added Quotes Notes and Trivia To be added Gallery Appearance..."
+  },
+  {
+    "question": "What is the Bene Gesserit litany against fear?",
+    "intent_detected": "FACTUAL_WIKI",
+    "chunks_retrieved_count": 30,
+    "chunks_used_count": 5,
+    "answer": "The Bene\u202fGesserit litany against fear is recited as follows:\n\n> Fear is the mind\u2011killer.  \n> Fear is the little\u2011death that brings total obliteration.  \n> I will face my fear.  \n> I will permit it to pass over me and through me.  \n> And when it has gone past me I will turn to see its path.  \n> Where the fear has gone there will be nothing.  \n> Only I will remain.",
+    "context_sample": "[SOURCE: Dune]\nAnything could tip the future here, he realized. Someone coughing in the troop of watchers, a distraction. A variation in a glowglobe's brilliance, a deceptive shadow. I'm afraid, Paul told himself. And he circled warily opposite Jamis, repeating silently to himself the Bene Gesserit litany against fear. \"Fear is the mind-killer . . . \" It was a cool bath washing over him. He felt muscles untie themselves, become poised and ready. \"I'll sheath my knife in your blood,\" Jamis snarle..."
+  },
+  {
+    "question": "Give me a profound quote from God Emperor Leto II.",
+    "intent_detected": "QUOTE_REQUEST",
+    "chunks_retrieved_count": 20,
+    "chunks_used_count": 5,
+    "answer": "\"No, gentle Sister, it is you who will die. You will not live to be a Reverend Mother. Do not be saddened by this for by your presence here today, by carrying my message back to the Sisterhood, by preserving my secret words as well, you will achieve a far greater status. You become here an integral part of my myth. Our distant cousins will pray to you for intercession with me.\"",
+    "context_sample": "[SOURCE: God Emperor of Dune]\nI weighed the portent of what he had said, weighed it against the admonition of Reverend Mother Syaksa, and against the things that the God Emperor had uttered to me earlier. He said I was his messenger and thus I felt that I was under his protection and might dare more than any other. Thus it was that I said: \"Lord Leto, you have said that you will not see me again. Does that mean you are about to die?\" I swear it here in my record of this event, the Lord Leto laug..."
+  },
+  {
+    "question": "Explain the purpose of the Golden Path.",
+    "intent_detected": "FACTUAL_WIKI",
+    "chunks_retrieved_count": 30,
+    "chunks_used_count": 5,
+    "answer": "The Golden Path was conceived as a grand corrective for humanity\u2019s trajectory. Its purpose can be distilled into two intertwined objectives:\n\n- **Leto\u2019s Peace** \u2013 By restricting spice production, stockpiling it, and terraforming Arrakis (which killed the worms), Leto II limited space travel and imposed a period of enforced tranquility. This oppression was meant to force humanity to confront its own stagnation, learn to think independently, and ultimately survive the long\u2011term by expanding beyond the known universe once the cycle of the worm\u2011spice cycle resumed.\n\n- **The Breeding Program** \u2013 Through selective breeding, notably with Siona Atreides, Leto introduced a genetic trait that rendered humans invisible to prescient vision. This removed the ability of future tyrants and prescient hunters to manipulate or hunt humanity, freeing the species from the shackles of prophecy and charismatic domination.\n\nIn essence, the Golden Path sought to break humanity\u2019s repetitive cycle of failure, prevent its confinement by prescience, and ensure its continued evolution and diversification across the cosmos.",
+    "context_sample": "[SOURCE: Dune Wiki \u2014 \"Golden Path\"]\nThe intention of the Path was always to enlighten and mature humanity beyond its worst tendencies - toward stagnation on one end and total chaos on the other. Chaos and its inherent surprises were cherished above all by Leto II, but humanity had to overcome its jingoistic propensities in order to gain from the chaos (innovation or \"wildness\") and learn, survive as well as harness new awareness throughout the millennia of continued revelation and diversity of t..."
+  },
+  {
+    "question": "Tell me about Duncan Idaho's ghola history.",
+    "intent_detected": "FACTUAL_WIKI",
+    "chunks_retrieved_count": 30,
+    "chunks_used_count": 5,
+    "answer": "The saga of Duncan Idaho\u2019s ghola incarnations unfolds as a series of rebirths, each shaped by the political machinations of the Tleilaxu, the Bene Gesserit, and the God Emperor himself:\n\n- **First ghola (Duncan\u2011Hayt)** \u2013 Created by the Tleilaxu as a gift to the newly crowned Emperor Paul\u202fAtreides, the Spacing Guild\u2019s offering.  \n- **Repeated re\u2011creations** \u2013 Over the next 3,500\u202fyears, the Tleilaxu produced countless gholas of Duncan. Each was conditioned with deep\u2011seated programming intended to aid Tleilaxu political and cultural aims, though the conditioning often failed or produced unforeseen consequences.  \n- **Memory accumulation** \u2013 The last Idaho ghola produced by the Bene\u202fGesserit possessed the memories of the original Duncan and of all preceding gholas, a phenomenon never fully explained.  \n- **God Emperor\u2019s use** \u2013 During Leto\u202fII\u2019s reign, each Idaho ghola that survived the Emperor\u2019s first interviews served him until a rebellion. After each ghola\u2019s death, the Emperor ordered a new one; the cycle repeated until the twelfth ghola survived.  \n- **Bene\u202fGesserit consumption** \u2013 Following Leto\u202fII\u2019s death, the Bene\u202fGesserit took over the production and use of Idaho gholas, though the Tleilaxu continued to terminate them after only a few years.  \n- **Final incarnation** \u2013 Miles\u202fTeg, commissioned by the Bene\u202fGesserit, restored Duncan\u2019s memories. When Murbella of the Honored Matres attempted to bond with him, the Tleilaxu plan released all previous memories. Duncan then tutored a young Miles\u202fTeg ghola before escaping with his ward and Sheeana into uncharted space to",
+    "context_sample": "[SOURCE: Dune Wiki \u2014 \"Duncan Idaho/DE\"]\nDuncan Idaho (10158 AG - 13791 AG) was originally a Swordmaster of the Ginaz in the service of House Atreides, and one of Duke Leto's three major aides, with Gurney Halleck and Thufir Hawat, who was later considered one of the finest fighters in history. Through a series of ghola incarnations over the next 3,500 years, he rose from this relatively obscure role to become one of the most important figures in the history of the universe, first playing a key r..."
+  },
+  {
+    "question": "Who was Paul Atreides' grandfather on his mother's side?",
+    "intent_detected": "FACTUAL_WIKI",
+    "chunks_retrieved_count": 30,
+    "chunks_used_count": 5,
+    "answer": "Well met, traveler. Paul Atreides' grandfather on his mother's side was Vladimir Harkonnen, the maternal grandfather.",
+    "context_sample": "[SOURCE: Dune Wiki \u2014 \"Alia Atreides/2021 film\"]\n{{Character Unnamed paternal grandfather Vladimir Harkonnen (maternal grandfather) Leto Atreides I (father) Jessica Atreides (mother) Paul Atreides (brother) Irulan Corrino (sister-in-law) }} Alia Atreides was the posthumous daughter of Duke Leto Atreides and his Bene Gesserit concubine Lady Jessica, Alia would eventually be born on the planet Arrakis and become the younger sister of Paul Atreides. Biography A young girl of extraordinary cognitive ..."
+  },
+  {
+    "question": "Which actor played Paul in the recent Dune movies?",
+    "intent_detected": "FACTUAL_WIKI",
+    "chunks_retrieved_count": 30,
+    "chunks_used_count": 5,
+    "answer": "The recent cinematic portrayals of Paul Atreides were brought to life by Timoth\u00e9e\u202fChalamet.",
+    "context_sample": "[SOURCE: Dune Wiki \u2014 \"Paul Atreides/Featured\"]\nHe related that he walked away from what he knew he had to do, and admired but lamented for his son who had taken on the mantle that would see humanity restored, but at the cost of his own. Behind the Scenes In the 1984 movie Dune, the role of Paul was played by long time Dune fan Kyle MacLachlan. In interviews, McLachlan related that when reading Dune for the first time as a teenager, he imagined himself as being Paul Atreides, and to be provided t..."
+  },
+  {
+    "question": "Summarize the events of Dune but do NOT mention the word 'spice'.",
+    "intent_detected": "NARRATIVE_BOOK",
+    "chunks_retrieved_count": 30,
+    "chunks_used_count": 5,
+    "answer": "The tale unfolds on the desert world Arrakis, the sole source of the coveted substance melange, whose properties extend life, sharpen prescience, and enable the Spacing Guild\u2019s fold\u2011space travel.  \n\n**Key events**\n\n1. **Transfer of Arrakis** \u2013 Padishah Emperor Shaddam\u202fIV grants control of Arrakis to House\u202fAtreides, hoping their popularity will mask a plot to eliminate them.  \n2. **Betrayal and Ambush** \u2013 House\u202fHarkonnen, aided by the Emperor\u2019s Sardaukar, launches a surprise attack on the Atreides, killing Duke\u202fLeto and forcing his son Paul and mother Lady\u202fJessica into exile.  \n3. **Paul\u2019s Ascendancy** \u2013 Paul, guided by prophetic visions, learns the ways of the Bene\u202fGesserit and the Fremen, eventually becoming the prophesied Kwisatz\u202fHaderach, a super\u2011being with unprecedented prescience.  \n4. **Fremen Alliance** \u2013 Paul and Jessica ally with the desert people, mastering their culture and the giant sandworms that guard the planet\u2019s hidden reserves of melange.  \n5. **Rebellion and Reclamation** \u2013 With Fremen support, Paul overthrows the Harkonnens, seizes control of Arrakis, and establishes a new order that reshapes the political landscape of the Imperium.  \n6. **Legacy** \u2013 Paul\u2019s reign ushers in a new era, but the power of melange remains central to the galaxy\u2019s politics, religion, and technology, setting the stage for future conflicts and transformations.",
+    "context_sample": "[SOURCE: Dune Wiki \u2014 \"Spice blow\"]\nthumb|250px|Spice Blow - Dune: Eye of the Storm card artwork by Mark Poole Spice blowsChapterhouse: Dune - Chapter 30: \"Urgent from Sheeana!\" Bellonda said. \"The spice blow has occurred. Sandworms!\" or SpiceblowsDune - Chapter 43: Beyond the ridge, he could see a dark patch that might be a spiceblow, and he gave the signal to a hovering ornithopter that sent it to investigate. were an event on Arrakis in which a carbon dioxide bubble was formed in the centre of..."
+  },
+  {
+    "question": "List all the distinct factions in the Dune universe.",
+    "intent_detected": "FACTUAL_WIKI",
+    "chunks_retrieved_count": 30,
+    "chunks_used_count": 5,
+    "answer": "- House Atreides  \n- House Harkonnen  \n- The Smugglers  \n- The Fremen  \n- House Corrino  \n- House Ecaz  \n- House Vernius of Ix  \n- Spacing Guild",
+    "context_sample": "[SOURCE: Dune Wiki \u2014 \"Dune computer games\"]\nThere are as of now 7 playable factions in the base game and one DLC faction. House Atreides House Harkonnen The Smugglers The Fremen House Corrino House Ecaz House Vernius of Ix (DLC) The game draws inspiration from both the books and the movies but makes its own art style. Dune: Awakening (2025) Dune Awakening is a MMO third person shooter developed by Funcom. The player creates a character, aligns itself in a faction and navigates Arrakis in an alte..."
+  }
+]
