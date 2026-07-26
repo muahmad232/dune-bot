@@ -29,6 +29,13 @@ class Settings(BaseSettings):
     groq_model_fallback: str = Field(default="llama-3.1-8b-instant")
     groq_max_tokens: int = Field(default=1024)
     groq_temperature: float = Field(default=0.2)
+    # Dedicated model for voice pipeline (smaller = lower latency + higher TPM)
+    voice_llm_model: str = Field(default="llama-3.1-8b-instant")
+
+    # ── LiveKit ───────────────────────────────────────────────
+    livekit_url: str = Field(default="", description="LiveKit Cloud WSS URL")
+    livekit_api_key: str = Field(default="", description="LiveKit API key")
+    livekit_api_secret: str = Field(default="", description="LiveKit API secret")
 
     # ── Embedding model ───────────────────────────────────────
     embed_model: str = Field(default="BAAI/bge-small-en-v1.5")
