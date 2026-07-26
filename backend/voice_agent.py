@@ -40,8 +40,8 @@ from livekit.agents import (
     RunContext,
     WorkerOptions,
     cli,
+    llm,
 )
-from livekit.agents.voice import ChatContext, ChatMessage
 from livekit.plugins import groq as groq_plugin
 from livekit.plugins import silero
 
@@ -99,8 +99,8 @@ class DuneVoiceAgent(Agent):
 
     async def on_user_turn_completed(
         self,
-        turn_ctx: ChatContext,
-        new_message: ChatMessage,
+        turn_ctx: llm.ChatContext,
+        new_message: llm.ChatMessage,
     ) -> None:
         """
         Hook called after STT finishes transcribing the user's turn, but
