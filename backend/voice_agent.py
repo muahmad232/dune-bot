@@ -206,7 +206,7 @@ async def entrypoint(ctx: JobContext) -> None:
     logger.info("Voice session active. Waiting for user to speak...")
     # Greet the user when they first join
     await session.say(
-        "The spice must flow. I am your guide to the Dune universe. Ask me anything.",
+        "The spice must flow. I am your guide to the Dune universe. Seek what you desire and remember the Butlerian Jihad",
         allow_interruptions=True,
     )
 
