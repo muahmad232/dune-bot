@@ -129,7 +129,7 @@ async def classify_intent_llm(query: str, groq_client) -> Intent:
     import json
 
     try:
-        response = await groq_client.chat.completions.acreate(
+        response = await groq_client.chat.completions.create(
             model="llama-3.1-8b-instant",   # Use fast small model for classification
             messages=[
                 {"role": "system", "content": _CLASSIFICATION_SYSTEM_PROMPT},
