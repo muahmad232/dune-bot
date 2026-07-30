@@ -275,11 +275,18 @@ function Chat() {
   }]);
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
-  const endRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const mouse = useMouse(panelRef as React.RefObject<HTMLElement>);
 
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior:"smooth" }); }, [msgs, thinking]);
+  useEffect(() => { 
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({
+        top: scrollContainerRef.current.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
+  }, [msgs, thinking]);
 
   const navigate = useNavigate();
 
@@ -319,7 +326,7 @@ function Chat() {
       </div>
 
       {/* Messages */}
-      <div className="relative z-10 h-[430px] overflow-y-auto p-5 flex flex-col gap-5"
+      <div ref={scrollContainerRef} className="relative z-10 h-[430px] overflow-y-auto p-5 flex flex-col gap-5"
         style={{ scrollbarWidth:"thin", scrollbarColor:"rgba(214,162,74,0.14) transparent" }}>
         {msgs.map(m => (
           <motion.div key={m.id} className={`flex items-start gap-3 ${m.role==="user" ? "flex-row-reverse" : ""}`}
@@ -352,7 +359,6 @@ function Chat() {
             </div>
           </motion.div>
         )}
-        <div ref={endRef} />
       </div>
 
       {/* Suggestions */}
@@ -450,9 +456,48 @@ export default function Landing() {
   ];
 
   return (
-    <div className="min-h-screen overflow-x-hidden" style={{ background:"#0C0B0A", fontFamily:"Jost,sans-serif", color:"#FFF8E7" }}>
+    <div className="min-h-screen overflow-x-hidden" style={{ fontFamily:"Jost,sans-serif", color:"#FFF8E7" }}>
       <ScrollBar />
       <SectionDots active={activeNav} />
+
+      {/* ── FIXED BACKGROUND MEDIA ── */}
+      <div className="fixed inset-0 z-[-1] bg-[#0C0B0A]">
+        {/* Universal Fallback Image */}
+        <img src="/images/planets/arrakis.png"
+          alt="Vast desert dunes at golden hour" className="absolute inset-0 w-full h-full object-cover" style={{ opacity: 0.7 }} />
+        {/* Desktop Video (overlays image) */}
+        <video 
+          src="/videos/background.mp4"
+          autoPlay 
+          loop 
+          muted={isMuted} 
+          playsInline
+          className="w-full h-full object-cover hidden md:block"
+          style={{ opacity: 0.8 }}
+        />
+        {/* Atmosphere layers */}
+        <div className="absolute inset-0" style={{ background:"linear-gradient(to bottom,rgba(17,17,17,0.3) 0%,rgba(17,17,17,0.0) 30%,rgba(17,17,17,0.2) 70%,rgba(12,11,10,0.85) 100%)" }} />
+        <div className="absolute inset-0" style={{ background:"radial-gradient(ellipse 80% 55% at 50% 38%,rgba(214,162,74,0.04) 0%,transparent 70%)" }} />
+        {/* Heat haze shimmer overlay */}
+        <motion.div className="absolute inset-0 pointer-events-none"
+          style={{ background:"linear-gradient(to top,rgba(214,162,74,0.02),transparent 40%)" }}
+          animate={{ opacity:[0.4,0.9,0.4] }} transition={{ duration:5, repeat:Infinity, ease:"easeInOut" }} />
+      </div>
+
+      {/* Mute Toggle Button */}
+      <div className="fixed bottom-6 right-6 z-[100] hidden md:block">
+        <button 
+          onClick={() => setIsMuted(!isMuted)}
+          className="p-3 rounded-full bg-[#181512]/80 backdrop-blur-md transition-all group"
+          style={{ border:"1px solid rgba(214,162,74,0.38)" }}
+        >
+          {isMuted ? (
+            <VolumeX size={20} className="text-[#A69B88] group-hover:text-[#D6A24A]" />
+          ) : (
+            <Volume2 size={20} className="text-[#D6A24A] group-hover:text-[#F2C76B]" />
+          )}
+        </button>
+      </div>
 
       {/* ── NAV ── */}
       <motion.header className="fixed top-0 inset-x-0 z-50"
@@ -514,68 +559,15 @@ export default function Landing() {
       </motion.header>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} id="home" className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
-        {/* Parallax desert bg */}
-        <motion.div className="absolute inset-0" style={{ y: heroImgY }}>
-          {/* Mobile Image */}
-          <img src="/images/planets/arrakis.png"
-            alt="Vast desert dunes at golden hour" className="w-full h-full object-cover md:hidden" style={{ opacity:0.3 }} />
-          {/* Desktop Video */}
-          <video 
-            src="/videos/background.MOV"
-            autoPlay 
-            loop 
-            muted={isMuted} 
-            playsInline
-            className="w-full h-full object-cover hidden md:block"
-            style={{ opacity:0.4 }}
-          />
+      <section ref={heroRef} id="home" className="relative h-screen min-h-[700px] flex flex-col items-center justify-end pb-12 overflow-hidden">
+        <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay: 1.5, duration: 2 }} className="flex flex-col items-center gap-3">
+          <span className="text-[10px] tracking-[0.4em] uppercase text-[#A69B88]">Scroll</span>
+          <ChevronDown size={24} className="text-[#D6A24A] animate-bounce opacity-60" />
         </motion.div>
-        
-        {/* Mute Toggle Button */}
-        <div className="absolute bottom-6 right-6 z-30 hidden md:block">
-          <button 
-            onClick={() => setIsMuted(!isMuted)}
-            className="p-3 rounded-full bg-[#181512]/80 backdrop-blur-md transition-all group"
-            style={{ border:"1px solid rgba(214,162,74,0.38)" }}
-          >
-            {isMuted ? (
-              <VolumeX size={20} className="text-[#A69B88] group-hover:text-[#D6A24A]" />
-            ) : (
-              <Volume2 size={20} className="text-[#D6A24A] group-hover:text-[#F2C76B]" />
-            )}
-          </button>
-        </div>
+      </section>
 
-        {/* Atmosphere layers */}
-        <div className="absolute inset-0" style={{ background:"linear-gradient(to bottom,rgba(17,17,17,0.55) 0%,rgba(17,17,17,0.05) 30%,rgba(17,17,17,0.45) 70%,rgba(13,10,7,1) 100%)" }} />
-        <div className="absolute inset-0" style={{ background:"radial-gradient(ellipse 80% 55% at 50% 38%,rgba(214,162,74,0.04) 0%,transparent 70%)" }} />
-
-        {/* Heat haze shimmer overlay */}
-        <motion.div className="absolute inset-0 pointer-events-none"
-          style={{ background:"linear-gradient(to top,rgba(214,162,74,0.02),transparent 40%)" }}
-          animate={{ opacity:[0.4,0.9,0.4] }} transition={{ duration:5, repeat:Infinity, ease:"easeInOut" }} />
-
-        {/* Twin suns */}
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 flex gap-20">
-          <motion.div style={{ width:60,height:60,borderRadius:"50%",filter:"blur(3px)",opacity:0.6,
-              background:"radial-gradient(circle at 35% 35%,#fff9e0,#F2C76B 40%,transparent 72%)" }}
-            animate={{ scale:[1,1.07,1], opacity:[0.6,0.72,0.6] }}
-            transition={{ duration:5, repeat:Infinity, ease:"easeInOut" }} />
-          <motion.div style={{ width:38,height:38,borderRadius:"50%",filter:"blur(2px)",opacity:0.48,
-              background:"radial-gradient(circle at 40% 35%,#ffe8c0,#F2C76B 40%,transparent 70%)" }}
-            animate={{ scale:[1,1.1,1], opacity:[0.48,0.6,0.48] }}
-            transition={{ duration:6.8, repeat:Infinity, ease:"easeInOut", delay:1.3 }} />
-        </div>
-
-        {/* Ornithopter — floats across top-right */}
-        <motion.div className="absolute" style={{ top:"18%", right:"6%", width:210, opacity:0.22 }}
-          animate={{ y:[0,-12,0], x:[0,8,0] }}
-          transition={{ duration:9, repeat:Infinity, ease:"easeInOut" }}>
-          <Ornithopter />
-        </motion.div>
-
-        <Dust count={44} />
+      {/* ── INTRO TEXT ── */}
+      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden pb-24">
 
         {/* Hero text — has its own lighter parallax */}
         <motion.div className="relative z-10 text-center max-w-4xl mx-auto px-6"
