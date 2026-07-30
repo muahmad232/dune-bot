@@ -74,3 +74,19 @@ logs/
 
 # ---------- Evaluation ----------
 evaluation_results.json
+backend/evaluate_rag.py
+# ---------- Frontend / Node.js ----------
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+.eslintcache
+
+# ---------- Media ----------
+*.mp4
+*.mov
+*.MOV
+*.avi
+*.mkv
+frontend/public/videos/

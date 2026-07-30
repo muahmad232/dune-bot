@@ -215,7 +215,9 @@ async def entrypoint(ctx: JobContext) -> None:
 
 if __name__ == "__main__":
     # Load ML models before accepting any rooms
-    asyncio.get_event_loop().run_until_complete(_load_ml_models())
+    loop = asyncio.new_event_loop()
+    loop.run_until_complete(_load_ml_models())
+    loop.close()
 
     cli.run_app(
         WorkerOptions(
