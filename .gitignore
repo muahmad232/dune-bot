@@ -84,9 +84,7 @@ build/
 .eslintcache
 
 # ---------- Media ----------
-*.mp4
 *.mov
 *.MOV
 *.avi
 *.mkv
-frontend/public/videos/
