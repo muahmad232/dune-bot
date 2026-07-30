@@ -10,14 +10,14 @@ export default function Oracle() {
   const [mode, setMode] = useState<'text' | 'voice'>('text');
 
   return (
-    <div className="min-h-screen bg-[#070707] text-[#F4E8CC] overflow-hidden font-jost selection:bg-[#D6A24A] selection:text-[#120a00]">
+    <div className="min-h-screen bg-[#0C0B0A] text-[#FFF8E7] overflow-hidden font-jost selection:bg-[#D6A24A] selection:text-[#120a00]">
       {/* Dynamic Background Image */}
       <div 
         className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20" 
         style={{ backgroundImage: 'url(/images/planets/arrakis.jpg)' }}
       />
       
-      <div className="fixed inset-0 z-0 bg-[#070707]" />
+      <div className="fixed inset-0 z-0 bg-[#0C0B0A]" />
       
       {/* Ambient Vignette & Grain */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-50 mix-blend-multiply"
@@ -35,7 +35,7 @@ export default function Oracle() {
 
 
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 p-4 sm:p-6 flex justify-between items-center bg-[#070707]/80 backdrop-blur-md border-b border-[#D6A24A]/30 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+      <nav className="fixed top-0 w-full z-50 p-4 sm:p-6 flex justify-between items-center bg-[#0C0B0A]/80 backdrop-blur-md border-b border-[#D6A24A]/30 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
         <Link to="/" className="flex items-center gap-3 group px-2 py-1 rounded-sm transition-all hover:bg-[#D6A24A]/10">
           <div className="group-hover:scale-110 transition-transform duration-500">
             <ImperialSeal size={28} spin={true} />

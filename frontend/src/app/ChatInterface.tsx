@@ -13,12 +13,19 @@ interface Message {
   ts: Date;
 }
 
-const SUGGESTED = ["Tell me about the Spice Melange", "Who were the Fremen?", "Describe Arrakis", "The Litany Against Fear"];
+const SUGGESTED = ["Tell me about the Spice Melange", "Who were the Fremen?", "Describe Arrakis", "The Litany Against Fear of Bene Gesserit"];
+
+const parseMarkdown = (text: string) => {
+  return text
+    .replace(/###\s+(.*)/g, '<br/><strong style="color:#D6A24A; font-size:1.1em">$1</strong>')
+    .replace(/\*\*(.*?)\*\*/gs, '<strong style="color:#D6A24A">$1</strong>')
+    .replace(/\n/g, '<br/>');
+};
 
 function Typing() {
   return (
     <div className="flex items-center gap-3 px-4 py-3">
-      <span className="text-xs tracking-[0.3em] uppercase" style={{ color:"#8C8374", fontFamily:"Jost,sans-serif" }}>
+      <span className="text-xs tracking-[0.3em] uppercase" style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
         Consulting the Archive
       </span>
       <div className="flex gap-1.5">
@@ -58,12 +65,18 @@ export default function ChatInterface() {
   const [isStreaming, setIsStreaming] = useState(false);
   
   const endRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const mouse = useMouse(panelRef as React.RefObject<HTMLElement>);
   const hasInitialized = useRef(false);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior:"smooth" });
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({
+        top: scrollContainerRef.current.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
   }, [messages, isStreaming]);
 
   useEffect(() => {
@@ -134,7 +147,7 @@ export default function ChatInterface() {
   return (
     <div className="w-full max-w-4xl mx-auto h-[calc(100vh-120px)] sm:h-[calc(100vh-160px)] flex flex-col">
       <div ref={panelRef} className="relative overflow-hidden rounded-sm flex flex-col h-full shadow-[inset_0_0_40px_rgba(0,0,0,0.8),0_10px_40px_rgba(0,0,0,0.9)]"
-        style={{ background:"#101010", border:"1px solid rgba(214,162,74,0.28)", borderRadius:"4px" }}>
+        style={{ background:"#181512", border:"1px solid rgba(214,162,74,0.38)", borderRadius:"4px" }}>
         {/* Mouse-follow glow */}
         <div className="absolute pointer-events-none transition-all duration-700 z-0 hidden sm:block"
           style={{ width:500, height:500, borderRadius:"50%",
@@ -143,7 +156,7 @@ export default function ChatInterface() {
 
         {/* Header */}
         <div className="relative z-10 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between flex-shrink-0"
-          style={{ background:"#101010", borderBottom:"1px solid rgba(214,162,74,0.28)" }}>
+          style={{ background:"#181512", borderBottom:"1px solid rgba(214,162,74,0.38)" }}>
           <div className="flex items-center gap-3">
             <ImperialSeal size={28} spin />
             <div>
@@ -152,18 +165,18 @@ export default function ChatInterface() {
               <div className="flex items-center gap-1.5 mt-0.5">
                 <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background:"#4a9a4a" }}
                   animate={{ opacity:[1,0.4,1] }} transition={{ duration:2.2, repeat:Infinity }} />
-                <span className="text-xs" style={{ color:"#8C8374" }}>Archive active</span>
+                <span className="text-xs" style={{ color:"#A69B88" }}>Archive active</span>
               </div>
             </div>
           </div>
           <div className="px-3 py-1 text-xs tracking-[0.22em] uppercase"
-            style={{ border:"1px solid rgba(214,162,74,0.28)", color:"#8C8374", fontFamily:"Jost,sans-serif" }}>
+            style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
             Imperial Records
           </div>
         </div>
 
         {/* Messages */}
-        <div className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-4 sm:gap-5"
+        <div ref={scrollContainerRef} className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-4 sm:gap-5"
           style={{ scrollbarWidth:"thin", scrollbarColor:"rgba(214,162,74,0.14) transparent" }}>
           {messages.map((m, i) => (
             <motion.div key={m.id + i} className={`flex items-start gap-3 ${m.role==="user" ? "flex-row-reverse" : ""}`}
@@ -172,22 +185,22 @@ export default function ChatInterface() {
               {m.role==="assistant"
                 ? <div className="flex-none mt-0.5"><ImperialSeal size={26} /></div>
                 : <div className="flex-none w-7 h-7 flex items-center justify-center text-xs mt-0.5"
-                    style={{ border:"1px solid rgba(214,162,74,0.28)", color:"#D6A24A", fontFamily:"Cinzel,serif" }}>✦</div>}
+                    style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#D6A24A", fontFamily:"Cinzel,serif" }}>✦</div>}
               <div className="max-w-[78%]">
                 <div className="px-4 py-3 rounded-sm leading-relaxed"
                   style={m.role==="user"
-                    ? { background:"#2A2218", border:"1px solid rgba(214,162,74,0.28)", color:"#F4E8CC", boxShadow:"0 4px 20px rgba(0,0,0,0.5)" }
-                    : { background:"#161616", border:"1px solid rgba(214,162,74,0.28)", color:"#F4E8CC", boxShadow:"0 4px 20px rgba(0,0,0,0.5)" }}>
+                    ? { background:"#382A1A", border:"1px solid rgba(214,162,74,0.38)", color:"#FFF8E7", boxShadow:"0 4px 20px rgba(0,0,0,0.5)" }
+                    : { background:"#1E1A17", border:"1px solid rgba(214,162,74,0.38)", color:"#FFF8E7", boxShadow:"0 4px 20px rgba(0,0,0,0.5)" }}>
                   <p style={{ fontFamily:"EB Garamond,serif", fontSize:"1.02rem" }}>
                     {m.role === 'assistant' ? (
-                      <span dangerouslySetInnerHTML={{ __html: m.content.replace(/\n/g, '<br/>') }} />
+                      <span dangerouslySetInnerHTML={{ __html: parseMarkdown(m.content) }} />
                     ) : (
                       m.content
                     )}
                   </p>
                 </div>
                 <div className={`mt-1 text-xs ${m.role==="user" ? "text-right" : ""}`}
-                  style={{ color:"#8C8374", fontFamily:"Jost,sans-serif" }}>
+                  style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
                   {m.ts.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
                 </div>
               </div>
@@ -197,7 +210,7 @@ export default function ChatInterface() {
             <motion.div className="flex items-start gap-3"
               initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }}>
               <div className="flex-none mt-0.5"><ImperialSeal size={26} /></div>
-              <div className="rounded-sm" style={{ background:"#161616", border:"1px solid rgba(214,162,74,0.28)" }}>
+              <div className="rounded-sm" style={{ background:"#1E1A17", border:"1px solid rgba(214,162,74,0.38)" }}>
                 <Typing />
               </div>
             </motion.div>
@@ -207,37 +220,37 @@ export default function ChatInterface() {
 
         {/* Suggestions */}
         <div className="relative z-10 px-3 sm:px-5 py-2 sm:py-3 flex gap-2 overflow-x-auto flex-shrink-0"
-          style={{ borderTop:"1px solid rgba(214,162,74,0.28)", scrollbarWidth:"none" }}>
+          style={{ borderTop:"1px solid rgba(214,162,74,0.38)", scrollbarWidth:"none" }}>
           {SUGGESTED.map(s => (
             <motion.button key={s} onClick={() => handleSend(s)} disabled={isStreaming}
               className="flex-none text-xs px-3 py-1.5 rounded-sm whitespace-nowrap disabled:opacity-50"
-              style={{ border:"1px solid rgba(214,162,74,0.28)", color:"#8C8374", background:"rgba(214,162,74,0.04)", fontFamily:"Jost,sans-serif" }}
-              whileHover={{ borderColor:"rgba(214,162,74,0.28)", color:"#D6A24A", background:"rgba(214,162,74,0.09)" }}>
+              style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#A69B88", background:"rgba(214,162,74,0.04)", fontFamily:"Jost,sans-serif" }}
+              whileHover={{ borderColor:"rgba(214,162,74,0.38)", color:"#D6A24A", background:"rgba(214,162,74,0.09)" }}>
               {s}
             </motion.button>
           ))}
         </div>
 
         {/* Input */}
-        <div className="relative z-10 px-3 sm:px-5 py-3 sm:py-4 flex-shrink-0" style={{ borderTop:"1px solid rgba(214,162,74,0.28)" }}>
+        <div className="relative z-10 px-3 sm:px-5 py-3 sm:py-4 flex-shrink-0" style={{ borderTop:"1px solid rgba(214,162,74,0.38)" }}>
           <div className="flex items-end gap-2 sm:gap-3 px-3 sm:px-5 py-2 sm:py-4 transition-all duration-300 rounded-sm focus-within:border-[#D6A24A] focus-within:shadow-[0_0_15px_rgba(214,162,74,0.15)]"
-            style={{ border:"1px solid rgba(214,162,74,0.28)", background:"#161616" }}>
+            style={{ border:"1px solid rgba(214,162,74,0.38)", background:"#1E1A17" }}>
             <textarea value={input} rows={1} disabled={isStreaming}
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => { if (e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); handleSend(input); } }}
               onInput={e => { const el=e.currentTarget; el.style.height="auto"; el.style.height=Math.min(el.scrollHeight,112)+"px"; }}
               placeholder="Ask about the Dune universe…"
               className="flex-1 bg-transparent resize-none outline-none placeholder:italic disabled:opacity-50"
-              style={{ color:"#F4E8CC", fontFamily:"EB Garamond,serif", fontSize:"1rem", caretColor:"#D6A24A" }} />
+              style={{ color:"#FFF8E7", fontFamily:"EB Garamond,serif", fontSize:"1rem", caretColor:"#D6A24A" }} />
             <motion.button onClick={() => handleSend(input)} disabled={!input.trim()||isStreaming}
               className="flex-none w-9 h-9 flex items-center justify-center rounded-sm"
-              style={{ background:input.trim()?"#C68835":"rgba(214,162,74,0.1)", color:input.trim()?"#090909":"#8C8374" }}
+              style={{ background:input.trim()?"#C68835":"rgba(214,162,74,0.1)", color:input.trim()?"#090909":"#A69B88" }}
               whileHover={input.trim() ? { scale:1.07, background:"#D6A24A" } : {}}
               whileTap={input.trim() ? { scale:0.93 } : {}}>
               <Send size={14} />
             </motion.button>
           </div>
-          <p className="mt-2 text-center text-xs" style={{ color:"#8C8374", fontFamily:"Jost,sans-serif" }}>
+          <p className="mt-2 text-center text-xs" style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
             Enter to send · Shift+Enter for new line
           </p>
         </div>

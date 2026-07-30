@@ -41,7 +41,7 @@ function VoiceVisualizer() {
 
       <VoiceAssistantControlBar 
          controls={{ leave: true, mic: true }} 
-         className="bg-[#070707]/80 backdrop-blur-md border border-[#D6A24A]/30 p-3 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.8)]"
+         className="bg-[#0C0B0A]/80 backdrop-blur-md border border-[#D6A24A]/30 p-3 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.8)]"
       />
     </div>
   );
@@ -90,7 +90,7 @@ export default function VoiceOracle() {
       </div>
       <div className="space-y-2">
         <h2 className="text-xl sm:text-3xl tracking-widest uppercase text-[#D6A24A]">Vocal Channel Offline</h2>
-        <p className="text-[#8C8374] text-sm sm:text-base">Initiate connection to speak directly with the Oracle.</p>
+        <p className="text-[#A69B88] text-sm sm:text-base">Initiate connection to speak directly with the Oracle.</p>
         {error && <p className="text-red-500/80 text-sm mt-2">{error}</p>}
       </div>
       <button 

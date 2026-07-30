@@ -15,7 +15,7 @@ interface Msg { id: string; role: "user" | "assistant"; text: string; ts: Date }
 const HOUSES = [
   { name: "House Atreides",  glyph: "⬡", world: "Caladan",    motto: "We will be victorious.",  desc: "Noblest of the Great Houses, renowned for justice and military honour. Their seat on water-world Caladan shaped their culture across millennia before the fateful move to Arrakis.", accent: "#4a7fa5", bg: "rgba(18,28,44,0.75)", bc: "rgba(74,127,165,0.22)" },
   { name: "House Harkonnen", glyph: "⬟", world: "Giedi Prime", motto: "Cruelty is efficiency.", desc: "Masters of industry and brutality, the Harkonnens ruled Arrakis for decades through fear and oppression. Their industrial world bred a culture of power without mercy.", accent: "#8b2020", bg: "rgba(30,8,8,0.75)",  bc: "rgba(139,32,32,0.22)"  },
-  { name: "House Corrino",   glyph: "✦", world: "Kaitain",     motto: "The spice must flow.",   desc: "Ten thousand years of imperial dominion. The Padishah Emperors commanded the feared Sardaukar legions and controlled Arrakis through proxy rule across the stars.", accent: "#D6A24A", bg: "rgba(30,20,6,0.75)",  bc: "rgba(214,162,74,0.28)" },
+  { name: "House Corrino",   glyph: "✦", world: "Kaitain",     motto: "The spice must flow.",   desc: "Ten thousand years of imperial dominion. The Padishah Emperors commanded the feared Sardaukar legions and controlled Arrakis through proxy rule across the stars.", accent: "#D6A24A", bg: "rgba(30,20,6,0.75)",  bc: "rgba(214,162,74,0.38)" },
   { name: "House Richese",   glyph: "⚙", world: "Richese",     motto: "Innovation above all.",  desc: "Rivals to Ix in technological mastery, Richese produced computational devices skirting the Butlerian Jihad's prohibitions. Their noukkers served as living analytical engines.", accent: "#3a7a5a", bg: "rgba(8,26,18,0.75)",  bc: "rgba(58,122,90,0.22)"  },
   { name: "House Ix",        glyph: "◈", world: "Ix",          motto: "The machine is truth.",  desc: "Hidden beneath the surface of their world, Ixian craftsmen produced the universe's most sophisticated technology — instruments, shields, and devices of unparalleled ingenuity.", accent: "#7a4a9a", bg: "rgba(18,8,30,0.75)",  bc: "rgba(122,74,154,0.22)" },
 ];
@@ -71,7 +71,7 @@ function respond(input: string) {
   return RESPONSES.default;
 }
 
-const SUGGESTED = ["Tell me about the Spice Melange", "Who were the Fremen?", "Describe Arrakis", "The Litany Against Fear"];
+const SUGGESTED = ["Tell me about the Spice Melange", "Who were the Fremen?", "Describe Arrakis", "The Litany Against Fear of Bene Gesserit"];
 
 // ─── SVG primitives ───────────────────────────────────────────────────────────
 // Imported ImperialSeal
@@ -85,8 +85,8 @@ function Ornithopter() {
       <path d="M150 44 C 186 22 228 32 235 40 C 228 48 186 50 150 47 Z" fill="rgba(214,162,74,0.35)" />
       <path d="M148 44 C 162 33 176 37 178 44 C 176 50 162 53 148 47 Z" fill="rgba(214,162,74,0.25)" />
       <path d="M92 44 C 78 33 64 37 62 44 C 64 50 78 53 92 47 Z" fill="rgba(214,162,74,0.25)" />
-      <line x1="112" y1="51" x2="106" y2="66" stroke="rgba(214,162,74,0.28)" strokeWidth="1.2"/>
-      <line x1="128" y1="51" x2="134" y2="66" stroke="rgba(214,162,74,0.28)" strokeWidth="1.2"/>
+      <line x1="112" y1="51" x2="106" y2="66" stroke="rgba(214,162,74,0.38)" strokeWidth="1.2"/>
+      <line x1="128" y1="51" x2="134" y2="66" stroke="rgba(214,162,74,0.38)" strokeWidth="1.2"/>
     </svg>
   );
 }
@@ -97,7 +97,7 @@ function Divider({ label }: { label?: string }) {
       <div className="flex-1 h-px" style={{ background: "linear-gradient(to right,transparent,rgba(214,162,74,0.32))" }} />
       <div className="flex items-center gap-2">
         <div className="w-1 h-1 rotate-45" style={{ background: "rgba(214,162,74,0.5)" }} />
-        {label && <span className="text-xs tracking-[0.48em] uppercase" style={{ color: "#8C8374", fontFamily: "Jost,sans-serif" }}>{label}</span>}
+        {label && <span className="text-xs tracking-[0.48em] uppercase" style={{ color: "#A69B88", fontFamily: "Jost,sans-serif" }}>{label}</span>}
         <div className="w-1 h-1 rotate-45" style={{ background: "rgba(214,162,74,0.5)" }} />
       </div>
       <div className="flex-1 h-px" style={{ background: "linear-gradient(to left,transparent,rgba(214,162,74,0.32))" }} />
@@ -105,7 +105,7 @@ function Divider({ label }: { label?: string }) {
   );
 }
 
-function Corners({ c = "rgba(214,162,74,0.28)" }: { c?: string }) {
+function Corners({ c = "rgba(214,162,74,0.38)" }: { c?: string }) {
   return (
     <>
       <div className="absolute top-0 left-0 w-5 h-5 border-t border-l" style={{ borderColor: c }} />
@@ -205,18 +205,18 @@ function SectionHdr({ eyebrow, title, subtitle, Icon }: {
       transition={{ duration: 0.85, ease: [0.22,1,0.36,1] }}>
       <div className="flex items-center justify-center gap-3 mb-5">
         <div className="h-px w-10" style={{ background: "linear-gradient(to right,transparent,rgba(214,162,74,0.5))" }} />
-        <Icon size={12} style={{ color: "#8C8374" }} />
-        <span className="text-xs tracking-[0.5em] uppercase" style={{ color: "#8C8374", fontFamily: "Jost,sans-serif" }}>{eyebrow}</span>
-        <Icon size={12} style={{ color: "#8C8374" }} />
+        <Icon size={12} style={{ color: "#A69B88" }} />
+        <span className="text-xs tracking-[0.5em] uppercase" style={{ color: "#A69B88", fontFamily: "Jost,sans-serif" }}>{eyebrow}</span>
+        <Icon size={12} style={{ color: "#A69B88" }} />
         <div className="h-px w-10" style={{ background: "linear-gradient(to left,transparent,rgba(214,162,74,0.5))" }} />
       </div>
       <h2 className="text-4xl sm:text-5xl font-semibold mb-5"
-        style={{ fontFamily:"Cinzel,serif", color:"#F4E8CC", letterSpacing:"0.07em",
+        style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.07em",
           textShadow:"0 0 20px rgba(214,162,74,0.12)" }}>
         {title}
       </h2>
       <p className="text-base max-w-xl mx-auto leading-loose"
-        style={{ color:"#C4B596", fontFamily:"EB Garamond,serif", fontSize:"1.1rem", fontStyle:"italic" }}>
+        style={{ color:"#D8C8A6", fontFamily:"EB Garamond,serif", fontSize:"1.1rem", fontStyle:"italic" }}>
         {subtitle}
       </p>
       <Divider />
@@ -228,7 +228,7 @@ function SectionHdr({ eyebrow, title, subtitle, Icon }: {
 function Typing() {
   return (
     <div className="flex items-center gap-3 px-4 py-3">
-      <span className="text-xs tracking-[0.3em] uppercase" style={{ color:"#8C8374", fontFamily:"Jost,sans-serif" }}>
+      <span className="text-xs tracking-[0.3em] uppercase" style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
         Consulting the Archive
       </span>
       <div className="flex gap-1.5">
@@ -290,7 +290,7 @@ function Chat() {
 
   return (
     <div ref={panelRef} className="relative overflow-hidden rounded-sm"
-      style={{ background:"#101010", border:"1px solid rgba(214,162,74,0.28)", borderRadius:"4px", boxShadow:"inset 0 0 40px rgba(0,0,0,0.8), 0 10px 40px rgba(0,0,0,0.9)" }}>
+      style={{ background:"#181512", border:"1px solid rgba(214,162,74,0.38)", borderRadius:"4px", boxShadow:"inset 0 0 40px rgba(0,0,0,0.8), 0 10px 40px rgba(0,0,0,0.9)" }}>
       {/* Mouse-follow glow */}
       <div className="absolute pointer-events-none transition-all duration-700 z-0"
         style={{ width:500, height:500, borderRadius:"50%",
@@ -299,7 +299,7 @@ function Chat() {
 
       {/* Header */}
       <div className="relative z-10 px-6 py-4 flex items-center justify-between"
-        style={{ background:"#101010", border:"1px solid rgba(214,162,74,0.28)" }}>
+        style={{ background:"#181512", border:"1px solid rgba(214,162,74,0.38)" }}>
         <div className="flex items-center gap-3">
           <ImperialSeal size={28} spin />
           <div>
@@ -308,12 +308,12 @@ function Chat() {
             <div className="flex items-center gap-1.5 mt-0.5">
               <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background:"#4a9a4a" }}
                 animate={{ opacity:[1,0.4,1] }} transition={{ duration:2.2, repeat:Infinity }} />
-              <span className="text-xs" style={{ color:"#8C8374" }}>Archive active</span>
+              <span className="text-xs" style={{ color:"#A69B88" }}>Archive active</span>
             </div>
           </div>
         </div>
         <div className="px-3 py-1 text-xs tracking-[0.22em] uppercase"
-          style={{ border:"1px solid rgba(214,162,74,0.28)", color:"#8C8374", fontFamily:"Jost,sans-serif" }}>
+          style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
           Imperial Records
         </div>
       </div>
@@ -328,16 +328,16 @@ function Chat() {
             {m.role==="assistant"
               ? <div className="flex-none mt-0.5"><ImperialSeal size={26} /></div>
               : <div className="flex-none w-7 h-7 flex items-center justify-center text-xs mt-0.5"
-                  style={{ border:"1px solid rgba(214,162,74,0.28)", color:"#D6A24A", fontFamily:"Cinzel,serif" }}>✦</div>}
+                  style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#D6A24A", fontFamily:"Cinzel,serif" }}>✦</div>}
             <div className="max-w-[78%]">
               <div className="px-4 py-3 rounded-sm leading-relaxed"
                 style={m.role==="user"
-                  ? { background:"#2A2218", border:"1px solid rgba(214,162,74,0.28)", color:"#F4E8CC", boxShadow:"0 4px 20px rgba(0,0,0,0.5)" }
-                  : { background:"#101010", border:"1px solid rgba(214,162,74,0.28)", color:"#F2C76B", boxShadow:"inset 0 1px 0 rgba(214,162,74,0.04)" }}>
+                  ? { background:"#382A1A", border:"1px solid rgba(214,162,74,0.38)", color:"#FFF8E7", boxShadow:"0 4px 20px rgba(0,0,0,0.5)" }
+                  : { background:"#181512", border:"1px solid rgba(214,162,74,0.38)", color:"#F2C76B", boxShadow:"inset 0 1px 0 rgba(214,162,74,0.04)" }}>
                 <p style={{ fontFamily:"EB Garamond,serif", fontSize:"1.02rem" }}>{m.text}</p>
               </div>
               <div className={`mt-1 text-xs ${m.role==="user" ? "text-right" : ""}`}
-                style={{ color:"#8C8374", fontFamily:"Jost,sans-serif" }}>
+                style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
                 {m.ts.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
               </div>
             </div>
@@ -347,7 +347,7 @@ function Chat() {
           <motion.div className="flex items-start gap-3"
             initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }}>
             <div className="flex-none mt-0.5"><ImperialSeal size={26} /></div>
-            <div className="rounded-sm" style={{ background:"#101010", border:"1px solid rgba(214,162,74,0.28)" }}>
+            <div className="rounded-sm" style={{ background:"#181512", border:"1px solid rgba(214,162,74,0.38)" }}>
               <Typing />
             </div>
           </motion.div>
@@ -357,31 +357,31 @@ function Chat() {
 
       {/* Suggestions */}
       <div className="relative z-10 px-5 py-3 flex gap-2 overflow-x-auto"
-        style={{ border:"1px solid rgba(214,162,74,0.28)", scrollbarWidth:"none" }}>
+        style={{ border:"1px solid rgba(214,162,74,0.38)", scrollbarWidth:"none" }}>
         {SUGGESTED.map(s => (
           <motion.button key={s} onClick={() => send(s)}
             className="flex-none text-xs px-3 py-1.5 rounded-sm whitespace-nowrap"
-            style={{ border:"1px solid rgba(214,162,74,0.28)", color:"#8C8374", background:"rgba(214,162,74,0.04)", fontFamily:"Jost,sans-serif" }}
-            whileHover={{ borderColor:"rgba(214,162,74,0.28)", color:"#D6A24A", background:"rgba(214,162,74,0.09)" }}>
+            style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#A69B88", background:"rgba(214,162,74,0.04)", fontFamily:"Jost,sans-serif" }}
+            whileHover={{ borderColor:"rgba(214,162,74,0.38)", color:"#D6A24A", background:"rgba(214,162,74,0.09)" }}>
             {s}
           </motion.button>
         ))}
       </div>
 
       {/* Input */}
-      <div className="relative z-10 px-5 py-4" style={{ border:"1px solid rgba(214,162,74,0.28)" }}>
-        <div className="flex items-end gap-3 px-4 py-3 transition-all duration-300"
-          style={{ border:"1px solid rgba(214,162,74,0.28)", background:"#161616", transition:"all 0.3s ease" }} className="flex items-end gap-3 px-5 py-4 focus-within:border-[#D6A24A] focus-within:shadow-[0_0_15px_rgba(214,162,74,0.15)]">
+      <div className="relative z-10 px-5 py-4" style={{ border:"1px solid rgba(214,162,74,0.38)" }}>
+        <div className="flex items-end gap-3 px-5 py-4 transition-all duration-300 focus-within:border-[#D6A24A] focus-within:shadow-[0_0_15px_rgba(214,162,74,0.15)]"
+          style={{ border:"1px solid rgba(214,162,74,0.38)", background:"#1E1A17", transition:"all 0.3s ease" }}>
           <textarea value={input} rows={1}
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => { if (e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); send(input); } }}
             onInput={e => { const el=e.currentTarget; el.style.height="auto"; el.style.height=Math.min(el.scrollHeight,112)+"px"; }}
             placeholder="Ask about the Dune universe…"
             className="flex-1 bg-transparent resize-none outline-none placeholder:italic"
-            style={{ color:"#F4E8CC", fontFamily:"EB Garamond,serif", fontSize:"1rem", caretColor:"#D6A24A" }} />
+            style={{ color:"#FFF8E7", fontFamily:"EB Garamond,serif", fontSize:"1rem", caretColor:"#D6A24A" }} />
           <motion.button onClick={() => send(input)} disabled={!input.trim()||thinking}
             className="flex-none w-9 h-9 flex items-center justify-center"
-            style={{ background:input.trim()?"rgba(214,162,74,0.88)":"rgba(214,162,74,0.1)", color:input.trim()?"#070707":"#8C8374" }}
+            style={{ background:input.trim()?"rgba(214,162,74,0.88)":"rgba(214,162,74,0.1)", color:input.trim()?"#0C0B0A":"#A69B88" }}
             whileHover={input.trim() ? { scale:1.07, background:"rgba(214,162,74,1)" } : {}}
             whileTap={input.trim() ? { scale:0.93 } : {}}>
             <Send size={14} />
@@ -450,7 +450,7 @@ export default function Landing() {
   ];
 
   return (
-    <div className="min-h-screen overflow-x-hidden" style={{ background:"#070707", fontFamily:"Jost,sans-serif", color:"#F4E8CC" }}>
+    <div className="min-h-screen overflow-x-hidden" style={{ background:"#0C0B0A", fontFamily:"Jost,sans-serif", color:"#FFF8E7" }}>
       <ScrollBar />
       <SectionDots active={activeNav} />
 
@@ -466,7 +466,7 @@ export default function Landing() {
             <div className="leading-none">
               <div className="tracking-[0.22em] uppercase font-semibold"
                 style={{ fontFamily:"Cinzel,serif", color:"#D6A24A", fontSize:"0.76rem" }}>Dune Archive</div>
-              <div className="tracking-[0.38em] uppercase" style={{ color:"#8C8374", fontSize:"0.56rem", marginTop:2 }}>Imperial Records</div>
+              <div className="tracking-[0.38em] uppercase" style={{ color:"#A69B88", fontSize:"0.56rem", marginTop:2 }}>Imperial Records</div>
             </div>
           </button>
 
@@ -474,7 +474,7 @@ export default function Landing() {
             {NAV_ITEMS.map(item => (
               <button key={item.id} onClick={() => go(item.id)}
                 className="relative text-xs tracking-[0.24em] uppercase transition-colors duration-300"
-                style={{ color:activeNav===item.id ? "#D6A24A" : "#8C8374", fontFamily:"Jost,sans-serif" }}>
+                style={{ color:activeNav===item.id ? "#D6A24A" : "#A69B88", fontFamily:"Jost,sans-serif" }}>
                 {item.label}
                 <motion.span className="absolute -bottom-0.5 left-0 h-px block"
                   style={{ background:"#D6A24A" }}
@@ -486,9 +486,9 @@ export default function Landing() {
 
           <motion.button onClick={() => go("chat")}
             className="hidden md:flex items-center gap-2 px-5 py-2 text-xs tracking-[0.22em] uppercase"
-            style={{ border:"1px solid rgba(214,162,74,0.28)", color:"#D6A24A", background:"rgba(214,162,74,0.05)", fontFamily:"Jost,sans-serif",
+            style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#D6A24A", background:"rgba(214,162,74,0.05)", fontFamily:"Jost,sans-serif",
               clipPath:"polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)" }}
-            whileHover={{ background:"rgba(214,162,74,0.12)", borderColor:"rgba(214,162,74,0.28)" }}>
+            whileHover={{ background:"rgba(214,162,74,0.12)", borderColor:"rgba(214,162,74,0.38)" }}>
             <MessageSquare size={12} />Consult Archive
           </motion.button>
 
@@ -499,12 +499,12 @@ export default function Landing() {
 
         {mobileOpen && (
           <motion.div initial={{ opacity:0, height:0 }} animate={{ opacity:1, height:"auto" }} exit={{ opacity:0, height:0 }}
-            className="md:hidden overflow-hidden" style={{ background:"#101010", border:"1px solid rgba(214,162,74,0.28)" }}>
+            className="md:hidden overflow-hidden" style={{ background:"#181512", border:"1px solid rgba(214,162,74,0.38)" }}>
             <div className="px-6 py-4 flex flex-col gap-0.5">
               {NAV_ITEMS.map(item => (
                 <button key={item.id} onClick={() => go(item.id)}
                   className="text-left py-3 text-xs tracking-[0.3em] uppercase"
-                  style={{ color:activeNav===item.id ? "#D6A24A" : "#8C8374", border:"1px solid rgba(214,162,74,0.28)" }}>
+                  style={{ color:activeNav===item.id ? "#D6A24A" : "#A69B88", border:"1px solid rgba(214,162,74,0.38)" }}>
                   {item.label}
                 </button>
               ))}
@@ -536,11 +536,11 @@ export default function Landing() {
         <div className="absolute bottom-6 right-6 z-30 hidden md:block">
           <button 
             onClick={() => setIsMuted(!isMuted)}
-            className="p-3 rounded-full bg-[#101010]/80 backdrop-blur-md transition-all group"
-            style={{ border:"1px solid rgba(214,162,74,0.28)" }}
+            className="p-3 rounded-full bg-[#181512]/80 backdrop-blur-md transition-all group"
+            style={{ border:"1px solid rgba(214,162,74,0.38)" }}
           >
             {isMuted ? (
-              <VolumeX size={20} className="text-[#8C8374] group-hover:text-[#D6A24A]" />
+              <VolumeX size={20} className="text-[#A69B88] group-hover:text-[#D6A24A]" />
             ) : (
               <Volume2 size={20} className="text-[#D6A24A] group-hover:text-[#F2C76B]" />
             )}
@@ -584,14 +584,14 @@ export default function Landing() {
             className="flex items-center justify-center gap-4 mb-8">
             <div className="h-px w-14" style={{ background:"linear-gradient(to right,transparent,rgba(214,162,74,0.55))" }} />
             <ImperialSeal size={15} />
-            <span className="text-xs tracking-[0.55em] uppercase" style={{ color:"#8C8374", fontFamily:"Jost" }}>The Imperial Archive of Arrakis</span>
+            <span className="text-xs tracking-[0.55em] uppercase" style={{ color:"#A69B88", fontFamily:"Jost" }}>The Imperial Archive of Arrakis</span>
             <ImperialSeal size={15} />
             <div className="h-px w-14" style={{ background:"linear-gradient(to left,transparent,rgba(214,162,74,0.55))" }} />
           </motion.div>
 
           <motion.h1 initial={{ opacity:0, y:36 }} animate={{ opacity:1, y:0 }}
             transition={{ duration:1.3, delay:0.5, ease:[0.22,1,0.36,1] }}
-            style={{ fontFamily:"Cinzel Decorative,serif", color:"#F4E8CC",
+            style={{ fontFamily:"Cinzel Decorative,serif", color:"#FFF8E7",
               fontSize:"clamp(2.8rem,8.5vw,6.5rem)", fontWeight:700, letterSpacing:"0.05em", lineHeight:1.06,
               textShadow:"0 0 30px rgba(214,162,74,0.2),0 4px 40px rgba(0,0,0,0.9)",
               marginBottom:"1.4rem" }}>
@@ -600,7 +600,7 @@ export default function Landing() {
 
           <motion.p initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ duration:1, delay:0.85 }}
             className="max-w-2xl mx-auto leading-loose mb-14"
-            style={{ fontFamily:"EB Garamond,serif", color:"#C4B596", fontSize:"1.2rem", fontStyle:"italic" }}>
+            style={{ fontFamily:"EB Garamond,serif", color:"#D8C8A6", fontSize:"1.2rem", fontStyle:"italic" }}>
             Explore the lore, houses, factions, planets, and history of Arrakis — the desert planet that holds the fate of the known universe.
           </motion.p>
 
@@ -608,7 +608,7 @@ export default function Landing() {
             className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.button onClick={() => go("chat")}
               className="px-12 py-4 text-sm tracking-[0.28em] uppercase font-semibold"
-              style={{ fontFamily:"Jost,sans-serif", background:"#C68835", color:"#070707", boxShadow:"0 0 20px rgba(198,136,53,0.15)",
+              style={{ fontFamily:"Jost,sans-serif", background:"#C68835", color:"#0C0B0A", boxShadow:"0 0 20px rgba(198,136,53,0.15)",
                 clipPath:"polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%)" }}
               whileHover={{ background:"#D6A24A", boxShadow:"0 0 25px rgba(214,162,74,0.25)", y:-2 }}
               whileTap={{ scale:0.97 }}>
@@ -616,7 +616,7 @@ export default function Landing() {
             </motion.button>
             <motion.button onClick={() => go("houses")}
               className="px-12 py-4 text-sm tracking-[0.28em] uppercase"
-              style={{ fontFamily:"Jost,sans-serif", border:"1px solid #D6A24A", color:"#F4E8CC", background:"transparent",
+              style={{ fontFamily:"Jost,sans-serif", border:"1px solid #D6A24A", color:"#FFF8E7", background:"transparent",
                 clipPath:"polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%)" }}
               whileHover={{ background:"rgba(214,162,74,0.08)", borderColor:"#F2C76B", boxShadow:"0 0 15px rgba(214,162,74,0.15)", y:-2 }}
               whileTap={{ scale:0.97 }}>
@@ -643,15 +643,15 @@ export default function Landing() {
             {LORE.map(p => (
               <SCard key={p.title}>
                 <motion.div className="relative p-7 rounded-sm"
-                  style={{ background:"#101010", border:"1px solid rgba(214,162,74,0.28)" }}
-                  whileHover={{ borderColor:"rgba(214,162,74,0.28)", boxShadow:"0 0 35px rgba(214,162,74,0.07)", y:-4 }}
+                  style={{ background:"#181512", border:"1px solid rgba(214,162,74,0.38)" }}
+                  whileHover={{ borderColor:"rgba(214,162,74,0.38)", boxShadow:"0 0 35px rgba(214,162,74,0.07)", y:-4 }}
                   transition={{ duration:0.35 }}>
                   <Corners />
                   <div className="w-11 h-11 flex items-center justify-center text-xl mb-5"
-                    style={{ border:"1px solid rgba(214,162,74,0.28)", color:"#D6A24A" }}>{p.icon}</div>
-                  <h3 className="font-semibold mb-3" style={{ fontFamily:"Cinzel,serif", color:"#F4E8CC", letterSpacing:"0.05em", fontSize:"1rem" }}>{p.title}</h3>
+                    style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#D6A24A" }}>{p.icon}</div>
+                  <h3 className="font-semibold mb-3" style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.05em", fontSize:"1rem" }}>{p.title}</h3>
                   <p className="text-sm italic mb-4" style={{ color:"#D6A24A", fontFamily:"EB Garamond,serif", fontSize:"1rem", opacity:0.78 }}>"{p.quote}"</p>
-                  <p className="text-sm leading-relaxed" style={{ color:"#8C8374" }}>{p.body}</p>
+                  <p className="text-sm leading-relaxed" style={{ color:"#A69B88" }}>{p.body}</p>
                 </motion.div>
               </SCard>
             ))}
@@ -679,9 +679,9 @@ export default function Landing() {
                       style={{ border:`1px solid ${h.accent}40`, color:h.accent }}>{h.glyph}</div>
                     <div className="text-xs tracking-[0.3em] uppercase" style={{ color:h.accent, opacity:0.65, fontFamily:"Jost,sans-serif" }}>{h.world}</div>
                   </div>
-                  <h3 className="font-semibold mb-1.5" style={{ fontFamily:"Cinzel,serif", color:"#F4E8CC", letterSpacing:"0.05em", fontSize:"0.96rem" }}>{h.name}</h3>
+                  <h3 className="font-semibold mb-1.5" style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.05em", fontSize:"0.96rem" }}>{h.name}</h3>
                   <p className="text-sm italic mb-4" style={{ color:h.accent, fontFamily:"EB Garamond,serif", fontSize:"0.96rem", opacity:0.75 }}>"{h.motto}"</p>
-                  <p className="text-sm leading-relaxed" style={{ color:"#8C8374" }}>{h.desc}</p>
+                  <p className="text-sm leading-relaxed" style={{ color:"#A69B88" }}>{h.desc}</p>
                 </motion.div>
               </SCard>
             ))}
@@ -699,14 +699,14 @@ export default function Landing() {
             {FACTIONS.map(f => (
               <SCard key={f.name}>
                 <motion.div className="p-6 rounded-sm"
-                  style={{ background:"rgba(17,17,17,0.78)", border:"1px solid rgba(214,162,74,0.28)", backdropFilter:"blur(8px)" }}
-                  whileHover={{ borderColor:"rgba(214,162,74,0.28)", background:"rgba(24,24,24,0.92)", y:-3 }}
+                  style={{ background:"rgba(17,17,17,0.78)", border:"1px solid rgba(214,162,74,0.38)", backdropFilter:"blur(8px)" }}
+                  whileHover={{ borderColor:"rgba(214,162,74,0.38)", background:"rgba(24,24,24,0.92)", y:-3 }}
                   transition={{ duration:0.3 }}>
                   <div className="w-10 h-10 flex items-center justify-center text-xl mb-5"
-                    style={{ border:"1px solid rgba(214,162,74,0.28)", color:"#D6A24A" }}>{f.sigil}</div>
-                  <h3 className="font-semibold mb-1" style={{ fontFamily:"Cinzel,serif", color:"#F4E8CC", letterSpacing:"0.04em", fontSize:"0.95rem" }}>{f.name}</h3>
+                    style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#D6A24A" }}>{f.sigil}</div>
+                  <h3 className="font-semibold mb-1" style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.04em", fontSize:"0.95rem" }}>{f.name}</h3>
                   <div className="text-xs mb-3 tracking-[0.22em] uppercase" style={{ color:"#D6A24A", opacity:0.58, fontFamily:"Jost,sans-serif" }}>{f.trait}</div>
-                  <p className="text-sm leading-relaxed" style={{ color:"#8C8374" }}>{f.desc}</p>
+                  <p className="text-sm leading-relaxed" style={{ color:"#A69B88" }}>{f.desc}</p>
                 </motion.div>
               </SCard>
             ))}
@@ -725,8 +725,8 @@ export default function Landing() {
             {PLANETS.map(pl => (
               <SCard key={pl.name}>
                 <motion.div className="relative overflow-hidden rounded-sm"
-                  style={{ border:"1px solid rgba(214,162,74,0.28)" }}
-                  whileHover={{ borderColor:"rgba(214,162,74,0.28)", y:-4 }}
+                  style={{ border:"1px solid rgba(214,162,74,0.38)" }}
+                  whileHover={{ borderColor:"rgba(214,162,74,0.38)", y:-4 }}
                   transition={{ duration:0.35 }}>
                   <div className="relative h-44 overflow-hidden" style={{ background:"#080504" }}>
                     <motion.img
@@ -736,8 +736,8 @@ export default function Landing() {
                     <div className="absolute inset-0"
                       style={{ background:`linear-gradient(to top,rgba(17,17,17,1) 0%,rgba(17,17,17,0.18) 55%,${pl.tint} 100%)` }} />
                     <div className="absolute bottom-0 left-0 p-4">
-                      <div className="text-xs tracking-[0.4em] uppercase mb-0.5" style={{ color:"#8C8374", fontFamily:"Jost" }}>{pl.alias}</div>
-                      <h3 style={{ fontFamily:"Cinzel,serif", color:"#F4E8CC", letterSpacing:"0.06em", fontSize:"1.1rem", fontWeight:600 }}>{pl.name}</h3>
+                      <div className="text-xs tracking-[0.4em] uppercase mb-0.5" style={{ color:"#A69B88", fontFamily:"Jost" }}>{pl.alias}</div>
+                      <h3 style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.06em", fontSize:"1.1rem", fontWeight:600 }}>{pl.name}</h3>
                     </div>
                   </div>
                   <div className="p-5" style={{ background:"rgba(17,17,17,0.94)" }}>
@@ -745,7 +745,7 @@ export default function Landing() {
                       <div className="text-xs tracking-[0.2em] uppercase mb-0.5" style={{ color:"#D6A24A", opacity:0.6, fontFamily:"Jost" }}>{pl.climate}</div>
                       <div className="text-xs" style={{ color:"#3a2818" }}>{pl.feature}</div>
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color:"#8C8374" }}>{pl.desc}</p>
+                    <p className="text-sm leading-relaxed" style={{ color:"#A69B88" }}>{pl.desc}</p>
                   </div>
                 </motion.div>
               </SCard>
@@ -774,11 +774,11 @@ export default function Landing() {
                   transition={{ duration:0.75, delay:i*0.06, ease:[0.22,1,0.36,1] }}>
                   <div className={`flex-1 ${i%2===0 ? "md:pr-14 md:text-right" : "md:pl-14"}`}>
                     <motion.div className="inline-block text-left px-5 py-4 rounded-sm"
-                      style={{ background:"#101010", border:"1px solid rgba(214,162,74,0.28)", backdropFilter:"blur(8px)" }}
-                      whileHover={{ borderColor:"rgba(214,162,74,0.28)", boxShadow:"0 0 24px rgba(214,162,74,0.07)" }}>
+                      style={{ background:"#181512", border:"1px solid rgba(214,162,74,0.38)", backdropFilter:"blur(8px)" }}
+                      whileHover={{ borderColor:"rgba(214,162,74,0.38)", boxShadow:"0 0 24px rgba(214,162,74,0.07)" }}>
                       <div className="text-xs tracking-[0.36em] uppercase mb-1" style={{ color:"#D6A24A", fontFamily:"Jost" }}>{evt.year}</div>
-                      <div className="font-semibold mb-2" style={{ fontFamily:"Cinzel,serif", color:"#F4E8CC", fontSize:"0.9rem", letterSpacing:"0.04em" }}>{evt.event}</div>
-                      <div className="text-sm leading-relaxed" style={{ color:"#8C8374" }}>{evt.desc}</div>
+                      <div className="font-semibold mb-2" style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", fontSize:"0.9rem", letterSpacing:"0.04em" }}>{evt.event}</div>
+                      <div className="text-sm leading-relaxed" style={{ color:"#A69B88" }}>{evt.desc}</div>
                     </motion.div>
                   </div>
                   <div className="hidden md:flex w-0 items-center justify-center" style={{ zIndex:1 }}>
@@ -805,7 +805,7 @@ export default function Landing() {
       </CinemaSection>
 
       {/* ── FOOTER ── */}
-      <footer className="pt-16 pb-12 px-6" style={{ border:"1px solid rgba(214,162,74,0.28)" }}>
+      <footer className="pt-16 pb-12 px-6" style={{ border:"1px solid rgba(214,162,74,0.38)" }}>
         <div className="max-w-7xl mx-auto text-center">
           <div className="flex justify-center mb-5"><ImperialSeal size={42} spin /></div>
           <div className="text-xs tracking-[0.42em] uppercase mb-3"
@@ -820,7 +820,7 @@ export default function Landing() {
               <button key={id} onClick={() => go(id)}
                 className="text-xs tracking-[0.3em] uppercase transition-colors duration-200"
                 style={{ color:"#2a1c10", fontFamily:"Jost,sans-serif" }}
-                onMouseEnter={e => ((e.currentTarget as HTMLButtonElement).style.color="#8C8374")}
+                onMouseEnter={e => ((e.currentTarget as HTMLButtonElement).style.color="#A69B88")}
                 onMouseLeave={e => ((e.currentTarget as HTMLButtonElement).style.color="#2a1c10")}>
                 {id}
               </button>
