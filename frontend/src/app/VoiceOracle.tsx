@@ -49,6 +49,7 @@ function VoiceVisualizer() {
 
 export default function VoiceOracle() {
   const [token, setToken] = useState<string | null>(null);
+  const [url, setUrl] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -56,8 +57,9 @@ export default function VoiceOracle() {
     setConnecting(true);
     setError(null);
     try {
-      const t = await fetchVoiceToken();
-      setToken(t);
+      const data = await fetchVoiceToken();
+      setToken(data.token);
+      setUrl(data.url);
     } catch (e: any) {
       setError(e.message || 'Failed to connect');
     } finally {
@@ -65,15 +67,18 @@ export default function VoiceOracle() {
     }
   };
 
-  if (token) {
+  if (token && url) {
     return (
       <LiveKitRoom
-        serverUrl={import.meta.env.VITE_LIVEKIT_URL || ''}
+        serverUrl={url}
         token={token}
         connect={true}
         audio={true}
         video={false}
-        onDisconnected={() => setToken(null)}
+        onDisconnected={() => {
+          setToken(null);
+          setUrl(null);
+        }}
         className="w-full h-full flex flex-col items-center justify-center"
       >
         <RoomAudioRenderer />

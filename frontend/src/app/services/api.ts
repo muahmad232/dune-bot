@@ -1,4 +1,4 @@
-﻿// src/app/services/api.ts
+// src/app/services/api.ts
 const API_BASE_URL = 'http://localhost:8000'; // Make sure this matches your backend
 
 export interface ChatResponse {
@@ -16,11 +16,15 @@ export async function createSession(): Promise<string> {
   return data.session_id;
 }
 
-export async function fetchVoiceToken(): Promise<string> {
-  const res = await fetch(`${API_BASE_URL}/voice/token`, { method: 'POST' });
+export async function fetchVoiceToken(): Promise<{ token: string; url: string }> {
+  const res = await fetch(`${API_BASE_URL}/voice/token`, { 
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({})
+  });
   if (!res.ok) throw new Error('Failed to get voice token');
   const data = await res.json();
-  return data.access_token;
+  return { token: data.token, url: data.livekit_url };
 }
 
 export async function checkVoiceHealth(): Promise<boolean> {

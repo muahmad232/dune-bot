@@ -50,7 +50,7 @@ class Settings(BaseSettings):
         description="Number of candidates fetched from Supabase before reranking",
     )
     retrieval_final_count: int = Field(
-        default=5,
+        default=8,
         description="Final top-k chunks sent to the LLM as context",
     )
 

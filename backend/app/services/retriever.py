@@ -86,40 +86,47 @@ class Retriever:
             List of RetrievedChunk, deduplicated, ready for reranking.
         """
         n = candidate_count or settings.retrieval_candidate_count
-        query_embedding = self._embed_query(query)
+        
+        # ── Query Expansion for generic series questions ──────
+        search_query = query
+        ql = query.lower()
+        if ("each book" in ql or "all books" in ql or "the books" in ql or "list of books" in ql) and ("dune" in ql or "series" in ql):
+            search_query += " Dune, Dune Messiah, Children of Dune, God Emperor of Dune, Heretics of Dune, Chapterhouse: Dune."
+
+        query_embedding = self._embed_query(search_query)
         chunks: list[RetrievedChunk] = []
 
         # ── Quote intent: search quotes table ─────────────────
         if intent == "QUOTE_REQUEST":
-            chunks = await self._search_quotes(query, query_embedding, n)
+            chunks = await self._search_quotes(search_query, query_embedding, n)
             # Supplement with book chunks if too few quotes found
             if len(chunks) < 3:
                 book_chunks = await self._search_books(
-                    query, query_embedding, n, book_filter
+                    search_query, query_embedding, n, book_filter
                 )
                 chunks.extend(book_chunks)
 
         # ── Narrative intent: books first ─────────────────────
         elif intent == "NARRATIVE_BOOK" or source_filter == "book":
-            chunks = await self._search_books(query, query_embedding, n, book_filter)
+            chunks = await self._search_books(search_query, query_embedding, n, book_filter)
             if source_filter != "book":
-                wiki_chunks = await self._search_wiki(query, query_embedding, n // 2)
+                wiki_chunks = await self._search_wiki(search_query, query_embedding, n // 2)
                 chunks.extend(wiki_chunks)
 
         # ── Factual intent: wiki first ────────────────────────
         elif intent == "FACTUAL_WIKI" or source_filter == "wiki":
-            chunks = await self._search_wiki(query, query_embedding, n)
+            chunks = await self._search_wiki(search_query, query_embedding, n)
             if source_filter != "wiki":
                 book_chunks = await self._search_books(
-                    query, query_embedding, n // 2, book_filter
+                    search_query, query_embedding, n // 2, book_filter
                 )
                 chunks.extend(book_chunks)
 
         # ── Thematic or General: both sources, equal weight ───
         else:
-            wiki_chunks = await self._search_wiki(query, query_embedding, n)
+            wiki_chunks = await self._search_wiki(search_query, query_embedding, n)
             book_chunks = await self._search_books(
-                query, query_embedding, n, book_filter
+                search_query, query_embedding, n, book_filter
             )
             chunks = wiki_chunks + book_chunks
 
