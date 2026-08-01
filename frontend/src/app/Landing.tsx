@@ -30,11 +30,11 @@ const FACTIONS = [
 ];
 
 const PLANETS = [
-  { name: "Arrakis",         alias: "Dune",           climate: "Hyper-arid desert",   feature: "Sandworms · Spice Melange",      desc: "The only source of the Spice Melange. A world of endless sand seas, coriolis storms, and the great Makers — sandworms that produce the most valuable substance in existence.", img: "/images/planets/arrakis.png", tint: "rgba(180,90,0,0.18)" },
-  { name: "Caladan",         alias: "Archsubnes",      climate: "Ocean world",         feature: "Endless seas · Ancestral seat",   desc: "Ancestral home of House Atreides — a world of rain, ocean, and verdant hills. So different from Arrakis that the Atreides felt the transition as a form of death by dryness.", img: "/images/planets/caladan.png", tint: "rgba(0,60,120,0.15)" },
-  { name: "Giedi Prime",     alias: "Gammu",           climate: "Industrial wasteland", feature: "Harkonnen industry · Slag fields", desc: "A dark world of factories, slag heaps, and brutal efficiency. Under Harkonnen rule, the planet's ecology was stripped entirely in service of industrial production and military power.", img: "/images/planets/giedi prime.png", tint: "rgba(40,10,10,0.2)"  },
-  { name: "Kaitain",         alias: "Imperial Seat",   climate: "Temperate · Manicured", feature: "Imperial Palace · Landsraad Hall", desc: "The glittering capital of the Imperium, home to the Corrino Palace and the political heart of ten thousand years of civilisation. Artificially beautified beyond any natural world.", img: "/images/planets/kaitain.png", tint: "rgba(100,80,0,0.12)" },
-  { name: "Salusa Secundus", alias: "Salusan Hell",    climate: "Prison world",         feature: "Sardaukar training · Barren wastes", desc: "A devastated prison world used by the Corrino Emperors as a training ground for their Sardaukar legions. Only the strongest survived its hellish conditions.", img: "/images/planets/salusa secundus.png", tint: "rgba(20,20,30,0.2)"  },
+  { name: "Arrakis",         alias: "Dune",           climate: "Hyper-arid desert",   feature: "Sandworms · Spice Melange",      desc: "The only source of the Spice Melange. A world of endless sand seas, coriolis storms, and the great Makers — sandworms that produce the most valuable substance in existence.", img: "/images/planets/arrakis.webp", tint: "rgba(180,90,0,0.18)" },
+  { name: "Caladan",         alias: "Archsubnes",      climate: "Ocean world",         feature: "Endless seas · Ancestral seat",   desc: "Ancestral home of House Atreides — a world of rain, ocean, and verdant hills. So different from Arrakis that the Atreides felt the transition as a form of death by dryness.", img: "/images/planets/caladan.webp", tint: "rgba(0,60,120,0.15)" },
+  { name: "Giedi Prime",     alias: "Gammu",           climate: "Industrial wasteland", feature: "Harkonnen industry · Slag fields", desc: "A dark world of factories, slag heaps, and brutal efficiency. Under Harkonnen rule, the planet's ecology was stripped entirely in service of industrial production and military power.", img: "/images/planets/giedi prime.webp", tint: "rgba(40,10,10,0.2)"  },
+  { name: "Kaitain",         alias: "Imperial Seat",   climate: "Temperate · Manicured", feature: "Imperial Palace · Landsraad Hall", desc: "The glittering capital of the Imperium, home to the Corrino Palace and the political heart of ten thousand years of civilisation. Artificially beautified beyond any natural world.", img: "/images/planets/kaitain.webp", tint: "rgba(100,80,0,0.12)" },
+  { name: "Salusa Secundus", alias: "Salusan Hell",    climate: "Prison world",         feature: "Sardaukar training · Barren wastes", desc: "A devastated prison world used by the Corrino Emperors as a training ground for their Sardaukar legions. Only the strongest survived its hellish conditions.", img: "/images/planets/salusa secundus.webp", tint: "rgba(20,20,30,0.2)"  },
 ];
 
 const TIMELINE = [
@@ -183,7 +183,7 @@ function StaggerGrid({ children, className = "" }: { children: React.ReactNode; 
 
 function SCard({ children }: { children: React.ReactNode }) {
   return (
-    <motion.div variants={{
+    <motion.div className="h-full" variants={{
       h: { opacity: 0, y: 30, scale: 0.97 },
       v: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.72, ease: [0.22,1,0.36,1] } },
     }}>
@@ -425,6 +425,7 @@ export default function Landing() {
   const [activeNav, setActiveNav] = useState("home");
   const [isMuted, setIsMuted] = useState(true);
   const heroRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   // Parallax for hero image layer
   const { scrollYProgress: heroP } = useScroll({ target: heroRef, offset: ["start start","end start"] });
@@ -463,15 +464,28 @@ export default function Landing() {
       {/* ── FIXED BACKGROUND MEDIA ── */}
       <div className="fixed inset-0 z-[-1] bg-[#0C0B0A]">
         {/* Universal Fallback Image */}
-        <img src="/images/planets/arrakis.png"
+        <img src="/images/planets/arrakis.webp"
           alt="Vast desert dunes at golden hour" className="absolute inset-0 w-full h-full object-cover md:hidden" style={{ opacity: 0.7 }} />
-        {/* Desktop Video (overlays image) */}
         <video 
-          src="/videos/background.mp4"
+          ref={videoRef}
+          src="/videos/background.webm"
           autoPlay 
-          loop 
           muted={isMuted} 
           playsInline
+          onLoadedMetadata={(e) => {
+            e.currentTarget.currentTime = 1;
+          }}
+          onTimeUpdate={(e) => {
+            const vid = e.currentTarget;
+            if (vid.duration && vid.currentTime >= vid.duration - 0.2) {
+              vid.currentTime = 1;
+              vid.play();
+            }
+          }}
+          onEnded={(e) => {
+            e.currentTarget.currentTime = 1;
+            e.currentTarget.play();
+          }}
           className="absolute inset-0 w-full h-full object-cover hidden md:block"
           style={{ opacity: 0.8 }}
         />
@@ -638,16 +652,16 @@ export default function Landing() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {LORE.map(p => (
               <SCard key={p.title}>
-                <motion.div className="relative p-7 rounded-sm"
+                <motion.div className="relative p-7 rounded-sm h-full flex flex-col"
                   style={{ background:"#181512", border:"1px solid rgba(214,162,74,0.38)" }}
                   whileHover={{ borderColor:"rgba(214,162,74,0.38)", boxShadow:"0 0 35px rgba(214,162,74,0.07)", y:-4 }}
                   transition={{ duration:0.35 }}>
                   <Corners />
-                  <div className="w-11 h-11 flex items-center justify-center text-xl mb-5"
+                  <div className="w-11 h-11 flex items-center justify-center text-xl mb-5 shrink-0"
                     style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#D6A24A" }}>{p.icon}</div>
-                  <h3 className="font-semibold mb-3" style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.05em", fontSize:"1rem" }}>{p.title}</h3>
-                  <p className="text-sm italic mb-4" style={{ color:"#D6A24A", fontFamily:"EB Garamond,serif", fontSize:"1rem", opacity:0.78 }}>"{p.quote}"</p>
-                  <p className="text-sm leading-relaxed" style={{ color:"#A69B88" }}>{p.body}</p>
+                  <h3 className="font-semibold mb-3 shrink-0" style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.05em", fontSize:"1rem" }}>{p.title}</h3>
+                  <p className="text-sm italic mb-4 shrink-0" style={{ color:"#D6A24A", fontFamily:"EB Garamond,serif", fontSize:"1rem", opacity:0.78 }}>"{p.quote}"</p>
+                  <p className="text-sm leading-relaxed flex-grow" style={{ color:"#A69B88" }}>{p.body}</p>
                 </motion.div>
               </SCard>
             ))}
@@ -665,19 +679,19 @@ export default function Landing() {
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {HOUSES.map(h => (
               <SCard key={h.name}>
-                <motion.div className="relative p-7 rounded-sm"
+                <motion.div className="relative p-7 rounded-sm h-full flex flex-col"
                   style={{ background:h.bg, border:`1px solid ${h.bc}` }}
                   whileHover={{ y:-5, boxShadow:`0 18px 50px rgba(0,0,0,0.55),0 0 32px ${h.accent}1a`, borderColor:`${h.accent}55` }}
                   transition={{ duration:0.35 }}>
                   <Corners c={`${h.accent}45`} />
-                  <div className="flex items-start justify-between mb-5">
+                  <div className="flex items-start justify-between mb-5 shrink-0">
                     <div className="w-11 h-11 flex items-center justify-center text-xl"
                       style={{ border:`1px solid ${h.accent}40`, color:h.accent }}>{h.glyph}</div>
                     <div className="text-xs tracking-[0.3em] uppercase" style={{ color:h.accent, opacity:0.65, fontFamily:"Jost,sans-serif" }}>{h.world}</div>
                   </div>
-                  <h3 className="font-semibold mb-1.5" style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.05em", fontSize:"0.96rem" }}>{h.name}</h3>
-                  <p className="text-sm italic mb-4" style={{ color:h.accent, fontFamily:"EB Garamond,serif", fontSize:"0.96rem", opacity:0.75 }}>"{h.motto}"</p>
-                  <p className="text-sm leading-relaxed" style={{ color:"#A69B88" }}>{h.desc}</p>
+                  <h3 className="font-semibold mb-1.5 shrink-0" style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.05em", fontSize:"0.96rem" }}>{h.name}</h3>
+                  <p className="text-sm italic mb-4 shrink-0" style={{ color:h.accent, fontFamily:"EB Garamond,serif", fontSize:"0.96rem", opacity:0.75 }}>"{h.motto}"</p>
+                  <p className="text-sm leading-relaxed flex-grow" style={{ color:"#A69B88" }}>{h.desc}</p>
                 </motion.div>
               </SCard>
             ))}
@@ -694,15 +708,15 @@ export default function Landing() {
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {FACTIONS.map(f => (
               <SCard key={f.name}>
-                <motion.div className="p-6 rounded-sm"
+                <motion.div className="p-6 rounded-sm h-full flex flex-col"
                   style={{ background:"rgba(17,17,17,0.78)", border:"1px solid rgba(214,162,74,0.38)", backdropFilter:"blur(8px)" }}
                   whileHover={{ borderColor:"rgba(214,162,74,0.38)", background:"rgba(24,24,24,0.92)", y:-3 }}
                   transition={{ duration:0.3 }}>
-                  <div className="w-10 h-10 flex items-center justify-center text-xl mb-5"
+                  <div className="w-10 h-10 flex items-center justify-center text-xl mb-5 shrink-0"
                     style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#D6A24A" }}>{f.sigil}</div>
-                  <h3 className="font-semibold mb-1" style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.04em", fontSize:"0.95rem" }}>{f.name}</h3>
-                  <div className="text-xs mb-3 tracking-[0.22em] uppercase" style={{ color:"#D6A24A", opacity:0.58, fontFamily:"Jost,sans-serif" }}>{f.trait}</div>
-                  <p className="text-sm leading-relaxed" style={{ color:"#A69B88" }}>{f.desc}</p>
+                  <h3 className="font-semibold mb-1 shrink-0" style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.04em", fontSize:"0.95rem" }}>{f.name}</h3>
+                  <div className="text-xs mb-3 tracking-[0.22em] uppercase shrink-0" style={{ color:"#D6A24A", opacity:0.58, fontFamily:"Jost,sans-serif" }}>{f.trait}</div>
+                  <p className="text-sm leading-relaxed flex-grow" style={{ color:"#A69B88" }}>{f.desc}</p>
                 </motion.div>
               </SCard>
             ))}
@@ -720,11 +734,11 @@ export default function Landing() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {PLANETS.map(pl => (
               <SCard key={pl.name}>
-                <motion.div className="relative overflow-hidden rounded-sm"
+                <motion.div className="relative overflow-hidden rounded-sm h-full flex flex-col"
                   style={{ border:"1px solid rgba(214,162,74,0.38)" }}
                   whileHover={{ borderColor:"rgba(214,162,74,0.38)", y:-4 }}
                   transition={{ duration:0.35 }}>
-                  <div className="relative h-44 overflow-hidden" style={{ background:"#080504" }}>
+                  <div className="relative h-44 overflow-hidden shrink-0" style={{ background:"#080504" }}>
                     <motion.img
                       src={pl.img}
                       alt={pl.name} className="w-full h-full object-cover" style={{ opacity:0.42 }}
@@ -736,12 +750,12 @@ export default function Landing() {
                       <h3 style={{ fontFamily:"Cinzel,serif", color:"#FFF8E7", letterSpacing:"0.06em", fontSize:"1.1rem", fontWeight:600 }}>{pl.name}</h3>
                     </div>
                   </div>
-                  <div className="p-5" style={{ background:"rgba(17,17,17,0.94)" }}>
-                    <div className="mb-3">
+                  <div className="p-5 flex flex-col flex-grow" style={{ background:"rgba(17,17,17,0.94)" }}>
+                    <div className="mb-3 shrink-0">
                       <div className="text-xs tracking-[0.2em] uppercase mb-0.5" style={{ color:"#D6A24A", opacity:0.6, fontFamily:"Jost" }}>{pl.climate}</div>
                       <div className="text-xs" style={{ color:"#3a2818" }}>{pl.feature}</div>
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color:"#A69B88" }}>{pl.desc}</p>
+                    <p className="text-sm leading-relaxed flex-grow" style={{ color:"#A69B88" }}>{pl.desc}</p>
                   </div>
                 </motion.div>
               </SCard>
