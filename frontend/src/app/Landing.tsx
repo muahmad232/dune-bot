@@ -464,7 +464,7 @@ export default function Landing() {
       <div className="fixed inset-0 z-[-1] bg-[#0C0B0A]">
         {/* Universal Fallback Image */}
         <img src="/images/planets/arrakis.png"
-          alt="Vast desert dunes at golden hour" className="absolute inset-0 w-full h-full object-cover" style={{ opacity: 0.7 }} />
+          alt="Vast desert dunes at golden hour" className="absolute inset-0 w-full h-full object-cover md:hidden" style={{ opacity: 0.7 }} />
         {/* Desktop Video (overlays image) */}
         <video 
           src="/videos/background.mp4"
@@ -472,7 +472,7 @@ export default function Landing() {
           loop 
           muted={isMuted} 
           playsInline
-          className="w-full h-full object-cover hidden md:block"
+          className="absolute inset-0 w-full h-full object-cover hidden md:block"
           style={{ opacity: 0.8 }}
         />
         {/* Atmosphere layers */}
@@ -624,6 +624,10 @@ export default function Landing() {
           <ChevronDown size={14} style={{ color:"#D6A24A", opacity:0.55 }} />
         </motion.button>
       </section>
+
+      <div className="relative z-10 bg-[#0C0B0A]">
+        {/* Soft edge blending into the video */}
+        <div className="absolute -top-32 left-0 right-0 h-32 bg-gradient-to-t from-[#0C0B0A] to-transparent pointer-events-none" />
 
       {/* ── LORE ── */}
       <CinemaSection id="lore" className="py-28 px-6">
@@ -801,9 +805,9 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto text-center">
           <div className="flex justify-center mb-5"><ImperialSeal size={42} spin /></div>
           <div className="text-xs tracking-[0.42em] uppercase mb-3"
-            style={{ fontFamily:"Cinzel,serif", color:"#D6A24A", opacity:0.5 }}>Dune Archive</div>
+            style={{ fontFamily:"Cinzel,serif", color:"#D6A24A", opacity:0.8 }}>Dune Archive</div>
           <p className="text-sm italic mb-8 max-w-md mx-auto"
-            style={{ color:"#3a2818", fontFamily:"EB Garamond,serif", fontSize:"1.05rem" }}>
+            style={{ color:"#A69B88", fontFamily:"EB Garamond,serif", fontSize:"1.05rem" }}>
             "I must not fear. Fear is the mind-killer. Fear is the little-death that brings total obliteration."
           </p>
           <Divider />
@@ -811,16 +815,17 @@ export default function Landing() {
             {NAV_IDS.map(id => (
               <button key={id} onClick={() => go(id)}
                 className="text-xs tracking-[0.3em] uppercase transition-colors duration-200"
-                style={{ color:"#2a1c10", fontFamily:"Jost,sans-serif" }}
-                onMouseEnter={e => ((e.currentTarget as HTMLButtonElement).style.color="#A69B88")}
-                onMouseLeave={e => ((e.currentTarget as HTMLButtonElement).style.color="#2a1c10")}>
+                style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}
+                onMouseEnter={e => ((e.currentTarget as HTMLButtonElement).style.color="#D6A24A")}
+                onMouseLeave={e => ((e.currentTarget as HTMLButtonElement).style.color="#A69B88")}>
                 {id}
               </button>
             ))}
           </div>
-          <p className="mt-8 text-xs" style={{ color:"#1a1008" }}>An archive of Arrakis. For the love of Dune.</p>
+          <p className="mt-8 text-xs" style={{ color:"#A69B88", opacity: 0.6 }}>An archive of Arrakis. For the love of Dune.</p>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
