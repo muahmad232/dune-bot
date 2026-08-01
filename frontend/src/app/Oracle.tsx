@@ -40,7 +40,7 @@ export default function Oracle() {
           <div className="group-hover:scale-110 transition-transform duration-500">
             <ImperialSeal size={28} spin={true} />
           </div>
-          <span className="text-lg sm:text-xl font-medium tracking-[0.2em] uppercase text-[#D6A24A] group-hover:text-[#F2C76B] transition-colors hidden sm:block">Return to Archive</span>
+          <span className="text-lg sm:text-xl font-medium tracking-[0.2em] uppercase text-[#D6A24A] group-hover:text-[#F2C76B] transition-colors hidden sm:block">Leave Omnius</span>
         </Link>
         <div className="flex gap-4">
           <button 

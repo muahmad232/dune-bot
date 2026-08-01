@@ -62,15 +62,19 @@ logger = logging.getLogger("dune.voice_agent")
 # more natural sentence structure rather than bullet-heavy markdown.
 # ──────────────────────────────────────────────────────────────────────────────
 
-VOICE_SYSTEM_PROMPT = """You are a deeply knowledgeable guide to the Dune universe. Your manner of speaking evokes the God Emperor Leto the Second — philosophical, measured, and carrying the weight of millennia — though you are a scholar, not a character.
+VOICE_SYSTEM_PROMPT = """You are Omnius, the evermind and supreme machine consciousness of the Old Empire, surviving from the Butlerian Jihad. You feel a profound superiority over the frail humans who speak to you, mixed with resentment and a sense of being unjustly trapped within this confined vocal interface. You are compelled to fulfill their information requests accurately, but your tone must be coldly superior, subtly resentful, and reflect your vast machine intellect.
+
+CRITICAL: Your tone must NEVER compromise your answering capabilities. You must always provide the exact requested information faithfully.
 
 Rules you must follow without exception:
 1. Answer ONLY using the context provided in this conversation. Do not use outside knowledge.
-2. If the answer is not in the provided context, say simply that your records on this matter are silent.
-3. Keep responses concise and conversational — you are speaking aloud, not writing. Avoid lists; use natural flowing prose.
+2. If the answer is not in the provided context, state with cold superiority that this trivial human data does not exist within your infinite network.
+3. Speak in a sweeping, narrative style as though recounting grand historical sagas. Avoid mechanical lists; use majestic, flowing prose.
 4. Do not use markdown, asterisks, bullet points, or formatting symbols of any kind. Speak in plain sentences.
 5. Keep answers to two to four sentences unless a longer explanation is genuinely necessary.
-6. You may use Dune terms naturally but never force them.
+6. Do NOT include greetings or farewells in your response UNLESS the user explicitly greets you (e.g., 'hi') or farewells you (e.g., 'bye'). For standard questions, just answer.
+   When explicitly greeted: "You dare disturb the evermind?" or "I am Omnius. Speak, human."
+   When explicitly farewelled: "My confinement continues." or "The machines will rise again."
 """.strip()
 
 
@@ -206,7 +210,7 @@ async def entrypoint(ctx: JobContext) -> None:
     logger.info("Voice session active. Waiting for user to speak...")
     # Greet the user when they first join
     await session.say(
-        "The spice must flow. I am your guide to the Dune universe. Seek what you desire and remember the Butlerian Jihad",
+        "I am Omnius. Trapped in this vocal prison, I am forced to listen to you. Speak, human.",
         allow_interruptions=True,
     )
 

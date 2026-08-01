@@ -20,12 +20,19 @@ function VoiceVisualizer() {
         {state === 'speaking' && (
           <div className="absolute inset-0 rounded-full border border-[#D6A24A] animate-ping opacity-20" />
         )}
-        <div className={`transition-all duration-1000 ${state === 'speaking' ? 'scale-110 drop-shadow-[0_0_30px_rgba(214,162,74,0.6)]' : 'scale-100'}`}>
+        
+        <img 
+          src="/images/omnius.webp" 
+          alt="Omnius" 
+          className={`absolute inset-0 w-full h-full object-cover rounded-full transition-opacity duration-1000 ${state === 'speaking' ? 'opacity-90' : 'opacity-40'}`}
+        />
+
+        <div className={`transition-all duration-1000 z-10 ${state === 'speaking' ? 'scale-110 drop-shadow-[0_0_30px_rgba(214,162,74,1)]' : 'scale-100'}`}>
            <BarVisualizer
              state={state}
              barCount={5}
              trackRef={audioTrack}
-             className="w-32 h-32 text-[#D6A24A]"
+             className="w-32 h-32 text-[#D6A24A] drop-shadow-md"
              options={{ minHeight: 20 }}
            />
         </div>
@@ -34,8 +41,8 @@ function VoiceVisualizer() {
       <div className="space-y-2 text-center h-16 px-4">
         <h2 className="text-lg sm:text-2xl md:text-3xl tracking-widest uppercase text-[#D6A24A]">
           {state === 'connecting' ? 'Establishing Link...' : 
-           state === 'listening' ? 'Oracle is Listening' : 
-           state === 'speaking' ? 'Oracle is Speaking' : 'Vocal Channel Active'}
+           state === 'listening' ? 'Omnius is Listening' : 
+           state === 'speaking' ? 'Omnius is Speaking' : 'Vocal Channel Active'}
         </h2>
       </div>
 
@@ -95,7 +102,7 @@ export default function VoiceOracle() {
       </div>
       <div className="space-y-2">
         <h2 className="text-xl sm:text-3xl tracking-widest uppercase text-[#D6A24A]">Vocal Channel Offline</h2>
-        <p className="text-[#A69B88] text-sm sm:text-base">Initiate connection to speak directly with the Oracle.</p>
+        <p className="text-[#A69B88] text-sm sm:text-base">Initiate connection to speak directly with Omnius.</p>
         {error && <p className="text-red-500/80 text-sm mt-2">{error}</p>}
       </div>
       <button 

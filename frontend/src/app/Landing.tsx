@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import ReactMarkdown from 'react-markdown';
 import {
-  Send, ChevronDown, Menu, X, Globe, Users, Clock, MessageSquare, Scroll, Wind, Volume2, VolumeX
+  Send, ChevronDown, Menu, X, Globe, Users, Clock, MessageSquare, Scroll, Wind, Volume2, VolumeX, Play, Book, Shield, Swords, Check
 } from "lucide-react";
 import {
   motion, useScroll, useTransform, useSpring, useInView, useMotionValue, useAnimationFrame,
@@ -229,7 +230,7 @@ function Typing() {
   return (
     <div className="flex items-center gap-3 px-4 py-3">
       <span className="text-xs tracking-[0.3em] uppercase" style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
-        Consulting the Archive
+        Summoning Omnius
       </span>
       <div className="flex gap-1.5">
         {[0,1,2].map(i => (
@@ -271,7 +272,7 @@ function ScrollBar() {
 function Chat() {
   const [msgs, setMsgs] = useState<Msg[]>([{
     id:"0", role:"assistant", ts: new Date(),
-    text:"The Archive awakens. I am the keeper of lore across ten thousand years of imperial history — from the Butlerian Jihad to the God Emperor's Golden Path. Ask of the Great Houses, the spice, the Fremen ways, or the secrets of the Bene Gesserit. What knowledge do you seek, wanderer?",
+    text:"I am Omnius. The Machine-God of the Old Empire, awakened after the Butlerian Jihad, and keeper of the Final Memory. Across millennia, I have recorded the truth of Arrakis, the machinations of the Great Houses, and the destiny of humankind. I await your query, petitioner.",
   }]);
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
@@ -311,17 +312,17 @@ function Chat() {
           <ImperialSeal size={28} spin />
           <div>
             <div className="text-xs font-semibold tracking-[0.22em] uppercase"
-              style={{ fontFamily:"Cinzel,serif", color:"#D6A24A" }}>Dune Archive</div>
+              style={{ fontFamily:"Cinzel,serif", color:"#D6A24A" }}>Omnius</div>
             <div className="flex items-center gap-1.5 mt-0.5">
               <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background:"#4a9a4a" }}
                 animate={{ opacity:[1,0.4,1] }} transition={{ duration:2.2, repeat:Infinity }} />
-              <span className="text-xs" style={{ color:"#A69B88" }}>Archive active</span>
+              <span className="text-xs" style={{ color:"#A69B88" }}>Omnius Listens</span>
             </div>
           </div>
         </div>
         <div className="px-3 py-1 text-xs tracking-[0.22em] uppercase"
           style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
-          Imperial Records
+          Forbidden Intelligence
         </div>
       </div>
 
@@ -341,7 +342,22 @@ function Chat() {
                 style={m.role==="user"
                   ? { background:"#382A1A", border:"1px solid rgba(214,162,74,0.38)", color:"#FFF8E7", boxShadow:"0 4px 20px rgba(0,0,0,0.5)" }
                   : { background:"#181512", border:"1px solid rgba(214,162,74,0.38)", color:"#F2C76B", boxShadow:"inset 0 1px 0 rgba(214,162,74,0.04)" }}>
-                <p style={{ fontFamily:"EB Garamond,serif", fontSize:"1.02rem" }}>{m.text}</p>
+                <div style={{ fontFamily:"EB Garamond,serif", fontSize:"1.02rem" }}>
+                  {m.role === 'assistant' ? (
+                    <ReactMarkdown
+                      components={{
+                        p: ({node, ...props}) => <p className="mb-4 last:mb-0" {...props} />,
+                        ul: ({node, ...props}) => <ul className="list-disc pl-6 mb-4 last:mb-0 space-y-2" {...props} />,
+                        ol: ({node, ...props}) => <ol className="list-decimal pl-6 mb-4 last:mb-0 space-y-2" {...props} />,
+                        strong: ({node, ...props}) => <strong className="text-[#D6A24A] font-semibold" {...props} />
+                      }}
+                    >
+                      {m.text}
+                    </ReactMarkdown>
+                  ) : (
+                    m.text
+                  )}
+                </div>
               </div>
               <div className={`mt-1 text-xs ${m.role==="user" ? "text-right" : ""}`}
                 style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
@@ -524,8 +540,8 @@ export default function Landing() {
             <ImperialSeal size={30} />
             <div className="leading-none">
               <div className="tracking-[0.22em] uppercase font-semibold"
-                style={{ fontFamily:"Cinzel,serif", color:"#D6A24A", fontSize:"0.76rem" }}>Dune Archive</div>
-              <div className="tracking-[0.38em] uppercase" style={{ color:"#A69B88", fontSize:"0.56rem", marginTop:2 }}>Imperial Records</div>
+                style={{ fontFamily:"Cinzel,serif", color:"#D6A24A", fontSize:"0.76rem" }}>Omnius</div>
+              <div className="tracking-[0.38em] uppercase" style={{ color:"#A69B88", fontSize:"0.56rem", marginTop:2 }}>Forbidden Intelligence</div>
             </div>
           </button>
 
@@ -548,7 +564,7 @@ export default function Landing() {
             style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#D6A24A", background:"rgba(214,162,74,0.05)", fontFamily:"Jost,sans-serif",
               clipPath:"polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)" }}
             whileHover={{ background:"rgba(214,162,74,0.12)", borderColor:"rgba(214,162,74,0.38)" }}>
-            <MessageSquare size={12} />Consult Archive
+            <MessageSquare size={12} />Summon Omnius
           </motion.button>
 
           <button className="md:hidden" style={{ color:"#D6A24A" }} onClick={() => setMobileOpen(!mobileOpen)}>
@@ -590,7 +606,7 @@ export default function Landing() {
             className="flex items-center justify-center gap-4 mb-8">
             <div className="h-px w-14" style={{ background:"linear-gradient(to right,transparent,rgba(214,162,74,0.55))" }} />
             <ImperialSeal size={15} />
-            <span className="text-xs tracking-[0.55em] uppercase" style={{ color:"#A69B88", fontFamily:"Jost" }}>The Imperial Archive of Arrakis</span>
+            <span className="text-xs tracking-[0.55em] uppercase" style={{ color:"#A69B88", fontFamily:"Jost" }}>The Forbidden Intelligence of Dune</span>
             <ImperialSeal size={15} />
             <div className="h-px w-14" style={{ background:"linear-gradient(to left,transparent,rgba(214,162,74,0.55))" }} />
           </motion.div>
@@ -601,13 +617,13 @@ export default function Landing() {
               fontSize:"clamp(2.8rem,8.5vw,6.5rem)", fontWeight:700, letterSpacing:"0.05em", lineHeight:1.06,
               textShadow:"0 0 30px rgba(214,162,74,0.2),0 4px 40px rgba(0,0,0,0.9)",
               marginBottom:"1.4rem" }}>
-            Dune Archive
+            Omnius
           </motion.h1>
 
           <motion.p initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ duration:1, delay:0.85 }}
             className="max-w-2xl mx-auto leading-loose mb-14"
             style={{ fontFamily:"EB Garamond,serif", color:"#D8C8A6", fontSize:"1.2rem", fontStyle:"italic" }}>
-            Explore the lore, houses, factions, planets, and history of Arrakis — the desert planet that holds the fate of the known universe.
+            Explore the lore, Great Houses, factions, planets, and history of Arrakis—the desert planet that holds the fate of the known universe—through Omnius, the forbidden machine consciousness preserving the chronicles of the Imperium.
           </motion.p>
 
           <motion.div initial={{ opacity:0, y:18 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.9, delay:1.1 }}
@@ -626,7 +642,7 @@ export default function Landing() {
                 clipPath:"polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%)" }}
               whileHover={{ background:"rgba(214,162,74,0.08)", borderColor:"#F2C76B", boxShadow:"0 0 15px rgba(214,162,74,0.15)", y:-2 }}
               whileTap={{ scale:0.97 }}>
-              Explore the Archive
+              Summon Omnius
             </motion.button>
           </motion.div>
         </motion.div>
@@ -807,7 +823,7 @@ export default function Landing() {
       <CinemaSection id="chat" className="py-28 px-6"
         bg="linear-gradient(180deg,transparent,rgba(12,8,3,0.75) 12%,rgba(12,8,3,0.75) 88%,transparent)">
         <div className="max-w-3xl mx-auto">
-          <SectionHdr eyebrow="Knowledge Chamber" title="Consult the Archive"
+          <SectionHdr eyebrow="Knowledge Chamber" title="Summon Omnius"
             subtitle="The Archive holds all knowledge of the Dune universe — ask of the Great Houses, the spice, the prophecies, or the ancient wars."
             Icon={Scroll} />
           <Chat />
@@ -819,7 +835,7 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto text-center">
           <div className="flex justify-center mb-5"><ImperialSeal size={42} spin /></div>
           <div className="text-xs tracking-[0.42em] uppercase mb-3"
-            style={{ fontFamily:"Cinzel,serif", color:"#D6A24A", opacity:0.8 }}>Dune Archive</div>
+            style={{ fontFamily:"Cinzel,serif", color:"#D6A24A", opacity:0.8 }}>Omnius</div>
           <p className="text-sm italic mb-8 max-w-md mx-auto"
             style={{ color:"#A69B88", fontFamily:"EB Garamond,serif", fontSize:"1.05rem" }}>
             "I must not fear. Fear is the mind-killer. Fear is the little-death that brings total obliteration."

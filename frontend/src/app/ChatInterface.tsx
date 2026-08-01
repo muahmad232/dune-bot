@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router';
 import { streamChat, createSession } from './services/api';
 import { Send, Loader2 } from 'lucide-react';
 import { motion } from 'motion/react';
+import ReactMarkdown from 'react-markdown';
 import ImperialSeal from './ImperialSeal';
 
 interface Message {
@@ -15,18 +16,11 @@ interface Message {
 
 const SUGGESTED = ["Tell me about the Spice Melange", "Who were the Fremen?", "Describe Arrakis", "The Litany Against Fear of Bene Gesserit"];
 
-const parseMarkdown = (text: string) => {
-  return text
-    .replace(/###\s+(.*)/g, '<br/><strong style="color:#D6A24A; font-size:1.1em">$1</strong>')
-    .replace(/\*\*(.*?)\*\*/gs, '<strong style="color:#D6A24A">$1</strong>')
-    .replace(/\n/g, '<br/>');
-};
-
 function Typing() {
   return (
     <div className="flex items-center gap-3 px-4 py-3">
       <span className="text-xs tracking-[0.3em] uppercase" style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
-        Consulting the Archive
+        Summoning Omnius
       </span>
       <div className="flex gap-1.5">
         {[0,1,2].map(i => (
@@ -58,7 +52,7 @@ export default function ChatInterface() {
   const initialMsg = searchParams.get('msg');
   
   const [messages, setMessages] = useState<Message[]>([
-    { id: '0', role: 'assistant', content: 'Connection Established. The Oracle awaits your questions.', ts: new Date() }
+    { id: '0', role: 'assistant', content: 'I am Omnius. The Machine-God of the Old Empire, awakened after the Butlerian Jihad, and keeper of the Final Memory. Across millennia, I have recorded the truth of Arrakis, the machinations of the Great Houses, and the destiny of humankind. I await your query, petitioner.', ts: new Date() }
   ]);
   const [input, setInput] = useState('');
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -161,17 +155,17 @@ export default function ChatInterface() {
             <ImperialSeal size={28} spin />
             <div>
               <div className="text-xs font-semibold tracking-[0.22em] uppercase"
-                style={{ fontFamily:"Cinzel,serif", color:"#D6A24A" }}>Dune Archive</div>
+                style={{ fontFamily:"Cinzel,serif", color:"#D6A24A" }}>Omnius</div>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background:"#4a9a4a" }}
                   animate={{ opacity:[1,0.4,1] }} transition={{ duration:2.2, repeat:Infinity }} />
-                <span className="text-xs" style={{ color:"#A69B88" }}>Archive active</span>
+                <span className="text-xs" style={{ color:"#A69B88" }}>Omnius Listens</span>
               </div>
             </div>
           </div>
           <div className="px-3 py-1 text-xs tracking-[0.22em] uppercase"
             style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
-            Imperial Records
+            Forbidden Intelligence
           </div>
         </div>
 
@@ -191,13 +185,22 @@ export default function ChatInterface() {
                   style={m.role==="user"
                     ? { background:"#382A1A", border:"1px solid rgba(214,162,74,0.38)", color:"#FFF8E7", boxShadow:"0 4px 20px rgba(0,0,0,0.5)" }
                     : { background:"#1E1A17", border:"1px solid rgba(214,162,74,0.38)", color:"#FFF8E7", boxShadow:"0 4px 20px rgba(0,0,0,0.5)" }}>
-                  <p style={{ fontFamily:"EB Garamond,serif", fontSize:"1.02rem" }}>
+                  <div style={{ fontFamily:"EB Garamond,serif", fontSize:"1.02rem" }}>
                     {m.role === 'assistant' ? (
-                      <span dangerouslySetInnerHTML={{ __html: parseMarkdown(m.content) }} />
+                      <ReactMarkdown
+                        components={{
+                          p: ({node, ...props}) => <p className="mb-4 last:mb-0" {...props} />,
+                          ul: ({node, ...props}) => <ul className="list-disc pl-6 mb-4 last:mb-0 space-y-2" {...props} />,
+                          ol: ({node, ...props}) => <ol className="list-decimal pl-6 mb-4 last:mb-0 space-y-2" {...props} />,
+                          strong: ({node, ...props}) => <strong className="text-[#D6A24A] font-semibold" {...props} />
+                        }}
+                      >
+                        {m.content}
+                      </ReactMarkdown>
                     ) : (
                       m.content
                     )}
-                  </p>
+                  </div>
                 </div>
                 <div className={`mt-1 text-xs ${m.role==="user" ? "text-right" : ""}`}
                   style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
