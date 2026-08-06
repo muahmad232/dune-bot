@@ -58,7 +58,8 @@ class Retriever:
 
     async def _embed_query(self, query: str) -> list[float]:
         """Embed the query with BGE-small's retrieval instruction prefix using Hugging Face API."""
-        api_url = f"https://api-inference.huggingface.co/pipeline/feature-extraction/{settings.embed_model}"
+        # Use the newer router URL which handles DNS reliably and supports BAAI/bge-small-en-v1.5 natively
+        api_url = f"https://router.huggingface.co/hf-inference/models/{settings.embed_model}"
         headers = {"Authorization": f"Bearer {settings.hf_api_key}"}
         payload = {"inputs": _QUERY_PREFIX + query}
 
