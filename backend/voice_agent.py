@@ -142,27 +142,19 @@ class DuneVoiceAgent(Agent):
 
 async def _load_ml_models() -> None:
     """
-    Load the embedding model and reranker once before the worker starts
-    accepting rooms. Shared via app_state exactly like the FastAPI lifespan.
+    Connect to Supabase once before the worker starts accepting rooms.
+    (ML models are now offloaded to HF Inference API)
     """
-    logger.info("Loading ML models for voice agent...")
+    logger.info("Connecting to Supabase...")
 
-    from sentence_transformers import SentenceTransformer, CrossEncoder
     from supabase import create_client, ClientOptions
-
-    app_state.embedder = SentenceTransformer(settings.embed_model, backend="onnx")
-    logger.info(f"Embedder ready: {settings.embed_model}")
-
-    app_state.reranker = CrossEncoder(settings.reranker_model)
-    logger.info(f"Reranker ready: {settings.reranker_model}")
 
     app_state.supabase_client = create_client(
         settings.supabase_url,
         settings.supabase_service_key,
         options=ClientOptions(schema="dune_rag"),
     )
-    logger.info("Supabase connected.")
-    logger.info("ML models ready. The spice must flow.")
+    logger.info("Supabase connected. The spice must flow.")
 
 
 async def entrypoint(ctx: JobContext) -> None:

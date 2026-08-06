@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     supabase_url: str = Field(..., description="Supabase project URL")
     supabase_service_key: str = Field(..., description="Supabase service_role key")
 
+    # ── Hugging Face ──────────────────────────────────────────
+    hf_api_key: str = Field(default="", description="Hugging Face API key for Inference API")
+
     # ── Groq LLM ─────────────────────────────────────────────
     groq_api_key: str = Field(..., description="Groq Cloud API key")
     groq_model_primary: str = Field(default="llama-3.3-70b-versatile")

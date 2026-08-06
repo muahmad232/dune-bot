@@ -11,24 +11,26 @@ relevance score — much more accurate than embedding similarity alone.
 from __future__ import annotations
 
 import logging
+import httpx
 from app.services.retriever import RetrievedChunk
+from app.config import get_settings
+
+settings = get_settings()
 
 logger = logging.getLogger(__name__)
 
 
-def rerank(
+async def rerank(
     query: str,
     chunks: list[RetrievedChunk],
-    reranker,                        # cross-encoder model from app_state
     top_k: int = 5,
 ) -> list[RetrievedChunk]:
     """
-    Rerank retrieved chunks using the cross-encoder model.
+    Rerank retrieved chunks using the cross-encoder model via Hugging Face API.
 
     Args:
         query: The original user question.
         chunks: Candidate pool from the retriever.
-        reranker: CrossEncoder model instance (loaded at startup).
         top_k: Number of chunks to return after reranking.
 
     Returns:
@@ -42,10 +44,21 @@ def rerank(
         return chunks
 
     # Build (query, passage) pairs for the cross-encoder
-    pairs = [(query, chunk.text) for chunk in chunks]
+    pairs = [{"text": query, "text_pair": chunk.text} for chunk in chunks]
+    
+    api_url = f"https://api-inference.huggingface.co/models/{settings.reranker_model}"
+    headers = {"Authorization": f"Bearer {settings.hf_api_key}"}
+    payload = {"inputs": pairs}
 
     try:
-        scores = reranker.predict(pairs)
+        async with httpx.AsyncClient() as client:
+            response = await client.post(api_url, headers=headers, json=payload, timeout=30.0)
+            response.raise_for_status()
+            results = response.json()
+            # HF Text Classification returns a list of lists of dicts e.g., [[{"label": "LABEL_0", "score": 0.9}]]
+            # Or just a list of dicts. Typically cross-encoders return a list of dicts with 'score'.
+            # We will extract the score for each pair.
+            scores = [result["score"] if isinstance(result, dict) else result[0]["score"] for result in results]
     except Exception as e:
         logger.warning(f"Reranker failed: {e}. Returning top-{top_k} by RRF score.")
         return sorted(chunks, key=lambda c: c.rrf_score, reverse=True)[:top_k]

@@ -19,10 +19,8 @@ supabase>=2.4.0,<3.0.0          # supabase-py client
 httpx>=0.27.0                   # async HTTP (used by supabase-py)
 
 # --- Embeddings + Reranker ---
-sentence-transformers>=3.0.0,<4.0.0
-# ONNX runtime for 3-5x faster CPU inference on HF Spaces
-optimum[onnxruntime]>=1.20.0
-torch>=2.3.0,<3.0.0             # CPU-only build (see Dockerfile for --index-url)
+# Now offloaded to Hugging Face Inference API
+# sentence-transformers, optimum, and torch are no longer needed
 
 # --- LLM: Groq ---
 groq>=0.9.0,<1.0.0

@@ -1,4 +1,4 @@
-﻿import subprocess
+import subprocess
 import sys
 import os
 import time
@@ -12,9 +12,12 @@ def main():
     # We use the python executable from the current environment (.venv)
     python_exe = sys.executable
 
+    # Use PORT env variable if available (e.g., from Snapdeploy), fallback to 8000
+    port = os.environ.get("PORT", "8000")
+
     # Start FastAPI server
     api_process = subprocess.Popen(
-        [python_exe, "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"],
+        [python_exe, "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", port],
         cwd=backend_dir
     )
 

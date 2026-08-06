@@ -48,7 +48,7 @@ _llm_client: LLMClient | None = None
 def _get_retriever() -> Retriever:
     global _retriever
     if _retriever is None:
-        _retriever = Retriever(app_state.supabase_client, app_state.embedder)
+        _retriever = Retriever(app_state.supabase_client)
     return _retriever
 
 
@@ -94,10 +94,9 @@ async def chat(req: ChatRequest) -> ChatResponse:
         logger.warning("No chunks retrieved. Answering from model knowledge only.")
 
     # ── 3. Rerank ─────────────────────────────────────────────
-    top_chunks = reranker_service.rerank(
+    top_chunks = await reranker_service.rerank(
         query=req.message,
         chunks=chunks,
-        reranker=app_state.reranker,
         top_k=settings.retrieval_final_count,
     )
 
@@ -163,10 +162,9 @@ async def chat_stream(req: ChatRequest):
         book_filter=req.book_filter,
         source_filter=req.source_filter,
     )
-    top_chunks = reranker_service.rerank(
+    top_chunks = await reranker_service.rerank(
         query=req.message,
         chunks=chunks,
-        reranker=app_state.reranker,
         top_k=settings.retrieval_final_count,
     )
     context = context_builder.build_context(top_chunks)

@@ -30,7 +30,7 @@ _retriever: Retriever | None = None
 def _get_retriever() -> Retriever:
     global _retriever
     if _retriever is None:
-        _retriever = Retriever(app_state.supabase_client, app_state.embedder)
+        _retriever = Retriever(app_state.supabase_client)
     return _retriever
 
 
@@ -90,10 +90,9 @@ async def retrieve_context_for_voice(user_transcript: str, groq_client=None) -> 
         return "(No relevant lore found in records.)"
 
     # 3. Rerank
-    top_chunks = reranker_service.rerank(
+    top_chunks = await reranker_service.rerank(
         query=user_transcript,
         chunks=chunks,
-        reranker=app_state.reranker,
         top_k=settings.retrieval_final_count,
     )
 

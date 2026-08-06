@@ -14,6 +14,7 @@ Pipeline per call:
 from __future__ import annotations
 
 import logging
+import httpx
 from dataclasses import dataclass
 from typing import Any
 
@@ -52,17 +53,32 @@ class Retriever:
     Instantiated once at startup via the lifespan and stored in app_state.
     """
 
-    def __init__(self, supabase_client, embedder):
+    def __init__(self, supabase_client):
         self.db = supabase_client
-        self.embedder = embedder
 
-    def _embed_query(self, query: str) -> list[float]:
-        """Embed the query with BGE-small's retrieval instruction prefix."""
-        embedding = self.embedder.encode(
-            _QUERY_PREFIX + query,
-            normalize_embeddings=True,
-        )
-        return embedding.tolist()
+    async def _embed_query(self, query: str) -> list[float]:
+        """Embed the query with BGE-small's retrieval instruction prefix using Hugging Face API."""
+        api_url = f"https://api-inference.huggingface.co/pipeline/feature-extraction/{settings.embed_model}"
+        headers = {"Authorization": f"Bearer {settings.hf_api_key}"}
+        payload = {"inputs": _QUERY_PREFIX + query}
+
+        async with httpx.AsyncClient() as client:
+            try:
+                response = await client.post(api_url, headers=headers, json=payload, timeout=30.0)
+                response.raise_for_status()
+                result = response.json()
+                
+                # HF Inference API might return 1D, 2D, or 3D lists depending on model config
+                if isinstance(result, list) and len(result) > 0 and isinstance(result[0], list):
+                    if isinstance(result[0][0], list):
+                        return result[0][0]  # 3D array -> return first token of first sequence
+                    return result[0]         # 2D array -> return first sequence
+                return result                # 1D array -> return as is
+
+            except Exception as e:
+                logger.error(f"Hugging Face embedding API failed: {e}")
+                # Fallback to zero vector if embedding fails so system doesn't crash completely
+                return [0.0] * 384
 
     async def retrieve(
         self,
@@ -93,7 +109,7 @@ class Retriever:
         if ("each book" in ql or "all books" in ql or "the books" in ql or "list of books" in ql) and ("dune" in ql or "series" in ql):
             search_query += " Dune, Dune Messiah, Children of Dune, God Emperor of Dune, Heretics of Dune, Chapterhouse: Dune."
 
-        query_embedding = self._embed_query(search_query)
+        query_embedding = await self._embed_query(search_query)
         chunks: list[RetrievedChunk] = []
 
         # ── Quote intent: search quotes table ─────────────────

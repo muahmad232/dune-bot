@@ -42,17 +42,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """
     logger.info("Starting Dune Chatbot API...")
 
-    # Load embedding model (ONNX for CPU speed)
-    logger.info(f"Loading embedding model: {settings.embed_model}")
-    from sentence_transformers import SentenceTransformer
-    app_state.embedder = SentenceTransformer(settings.embed_model, backend="onnx")
-    logger.info("Embedding model ready")
-
-    # Load cross-encoder reranker
-    logger.info(f"Loading reranker: {settings.reranker_model}")
-    from sentence_transformers import CrossEncoder
-    app_state.reranker = CrossEncoder(settings.reranker_model)
-    logger.info("Reranker ready")
+    # Embedding model and Reranker are now accessed via Hugging Face Inference API
+    # No local loading required.
+    app_state.embedder = None
+    app_state.reranker = None
 
     # Initialize Supabase client
     logger.info("Connecting to Supabase...")
@@ -113,8 +106,6 @@ async def health_check():
     from app.models.schemas import HealthResponse
     return HealthResponse(
         status="ok" if all([
-            app_state.embedder,
-            app_state.reranker,
             app_state.supabase_client,
         ]) else "degraded",
         embed_model=settings.embed_model,

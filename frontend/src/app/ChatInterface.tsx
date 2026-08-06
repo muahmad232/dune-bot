@@ -100,7 +100,7 @@ export default function ChatInterface() {
     }
 
     try {
-      const { fullResponse } = await streamChat(
+      await streamChat(
         text,
         currentSession || undefined,
         (partial) => {
