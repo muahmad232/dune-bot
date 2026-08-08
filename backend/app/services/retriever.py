@@ -213,21 +213,13 @@ class Retriever:
     async def _search_quotes(
         self, query: str, embedding: list[float], n: int
     ) -> list[RetrievedChunk]:
-        """Extract speaker name from query for targeted quote search."""
-        # Simple heuristic: look for "by X" or "from X" after quote keywords
-        speaker_match = __import__("re").search(
-            r"\b(?:by|from|of|said by)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)",
-            query,
-        )
-        speaker = speaker_match.group(1) if speaker_match else None
+        """Search for quotes using hybrid vector + keyword search."""
         try:
             params: dict[str, Any] = {
                 "query_text": query,
                 "query_embedding": embedding,
-                "match_count": n,
+                "match_count": n * 2,  # Fetch more to ensure we get good matches
             }
-            if speaker:
-                params["filter_speaker"] = speaker
             response = self.db.rpc("quote_search", params).execute()
             return [self._row_to_quote_chunk(row) for row in (response.data or [])]
         except Exception as e:
