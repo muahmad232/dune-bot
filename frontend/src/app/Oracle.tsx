@@ -13,11 +13,11 @@ export default function Oracle() {
     <div className="min-h-screen bg-[#0C0B0A] text-[#FFF8E7] overflow-hidden font-jost selection:bg-[#D6A24A] selection:text-[#120a00]">
       {/* Dynamic Background Image */}
       <div 
-        className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20" 
-        style={{ backgroundImage: 'url(/images/planets/arrakis.jpg)' }}
+        className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-60" 
+        style={{ backgroundImage: 'url(/images/planets/arrakis.webp)' }}
       />
       
-      <div className="fixed inset-0 z-0 bg-[#0C0B0A]" />
+      <div className="fixed inset-0 z-0 bg-[#0C0B0A]/50" />
       
       {/* Ambient Vignette & Grain */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-50 mix-blend-multiply"
@@ -36,12 +36,14 @@ export default function Oracle() {
 
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 p-4 sm:p-6 flex justify-between items-center bg-[#0C0B0A]/80 backdrop-blur-md border-b border-[#D6A24A]/30 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-        <Link to="/" className="flex items-center gap-3 group px-2 py-1 rounded-sm transition-all hover:bg-[#D6A24A]/10">
-          <div className="group-hover:scale-110 transition-transform duration-500">
-            <ImperialSeal size={28} spin={true} />
-          </div>
-          <span className="text-lg sm:text-xl font-medium tracking-[0.2em] uppercase text-[#D6A24A] group-hover:text-[#F2C76B] transition-colors hidden sm:block">Leave Omnius</span>
-        </Link>
+        <div className="flex items-center gap-4 sm:gap-8">
+          <Link to="/" className="flex items-center gap-3 group px-2 py-1 rounded-sm transition-all hover:bg-[#D6A24A]/10">
+            <div className="group-hover:scale-110 transition-transform duration-500">
+              <ImperialSeal size={28} spin={true} />
+            </div>
+            <span className="text-lg sm:text-xl font-medium tracking-[0.2em] uppercase text-[#D6A24A] group-hover:text-[#F2C76B] transition-colors hidden sm:block">Leave Omnius</span>
+          </Link>
+        </div>
         <div className="flex gap-4">
           <button 
             onClick={() => setMode('text')}

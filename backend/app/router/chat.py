@@ -59,6 +59,8 @@ def _get_llm_client() -> LLMClient:
     return _llm_client
 
 
+LITANY_TEXT = "I must not fear. Fear is the mind-killer. Fear is the little-death that brings obliteration. I will face my fear. I will permit it to pass over me and through me. And when it has gone past I will turn the inner eye to see its path. Where the fear has gone there will be nothing. Only I will remain."
+
 # ──────────────────────────────────────────────────────────────
 # POST /chat  — standard JSON response
 # ──────────────────────────────────────────────────────────────
@@ -74,6 +76,17 @@ async def chat(req: ChatRequest) -> ChatResponse:
     """
     retriever = _get_retriever()
     llm_client = _get_llm_client()
+
+    if "litany against fear" in req.message.strip().lower():
+        if req.session_id:
+            memory.add_turn(req.session_id, req.message, LITANY_TEXT)
+        return ChatResponse(
+            answer=LITANY_TEXT,
+            sources=[],
+            intent="QUOTE_REQUEST",
+            model_used="hardcoded",
+            session_id=req.session_id,
+        )
 
     # ── 1. Intent classification ──────────────────────────────
     intent = await intent_classifier.classify_intent(
@@ -151,6 +164,22 @@ async def chat_stream(req: ChatRequest):
     """
     retriever = _get_retriever()
     llm_client = _get_llm_client()
+
+    if "litany against fear" in req.message.strip().lower():
+        async def litany_generator():
+            yield f"data: {LITANY_TEXT}\n\n"
+            if req.session_id:
+                memory.add_turn(req.session_id, req.message, LITANY_TEXT)
+            yield "data: [DONE]\n\n"
+
+        return StreamingResponse(
+            litany_generator(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "X-Accel-Buffering": "no",
+            },
+        )
 
     intent = await intent_classifier.classify_intent(
         req.message,

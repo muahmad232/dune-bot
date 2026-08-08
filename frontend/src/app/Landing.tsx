@@ -6,7 +6,7 @@ import {
 import {
   motion, useScroll, useTransform, useSpring, useInView, useMotionValue, useAnimationFrame,
 } from "motion/react";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import ImperialSeal from "./ImperialSeal";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -436,6 +436,7 @@ function SectionDots({ active }: { active: string }) {
 
 // ═══════════════════════════════════════════════════════════════════════════════
 export default function Landing() {
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("home");
@@ -557,15 +558,24 @@ export default function Landing() {
                   transition={{ duration:0.35, ease:[0.22,1,0.36,1] }} />
               </button>
             ))}
+            <Link to="/about"
+              className="relative text-xs tracking-[0.24em] uppercase transition-colors duration-300 group hover:text-[#D6A24A]"
+              style={{ color:"#A69B88", fontFamily:"Jost,sans-serif" }}>
+              About
+              <span className="absolute -bottom-0.5 left-0 h-px block w-0 group-hover:w-full transition-all duration-300"
+                style={{ background:"#D6A24A" }} />
+            </Link>
           </nav>
 
-          <motion.button onClick={() => go("chat")}
-            className="hidden md:flex items-center gap-2 px-5 py-2 text-xs tracking-[0.22em] uppercase"
-            style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#D6A24A", background:"rgba(214,162,74,0.05)", fontFamily:"Jost,sans-serif",
-              clipPath:"polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)" }}
-            whileHover={{ background:"rgba(214,162,74,0.12)", borderColor:"rgba(214,162,74,0.38)" }}>
-            <MessageSquare size={12} />Summon Omnius
-          </motion.button>
+          <div className="hidden md:flex items-center gap-4">
+            <motion.button onClick={() => navigate("/oracle")}
+              className="flex items-center gap-2 px-5 py-2 text-xs tracking-[0.22em] uppercase"
+              style={{ border:"1px solid rgba(214,162,74,0.38)", color:"#D6A24A", background:"rgba(214,162,74,0.05)", fontFamily:"Jost,sans-serif",
+                clipPath:"polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)" }}
+              whileHover={{ background:"rgba(214,162,74,0.12)", borderColor:"rgba(214,162,74,0.38)" }}>
+              <MessageSquare size={12} />Summon Omnius
+            </motion.button>
+          </div>
 
           <button className="md:hidden" style={{ color:"#D6A24A" }} onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X size={22}/> : <Menu size={22}/>}
@@ -583,6 +593,10 @@ export default function Landing() {
                   {item.label}
                 </button>
               ))}
+              <Link to="/about" className="text-left py-3 text-xs tracking-[0.3em] uppercase"
+                style={{ color:"#A69B88", border:"1px solid rgba(214,162,74,0.38)" }}>
+                About
+              </Link>
             </div>
           </motion.div>
         )}
@@ -628,7 +642,7 @@ export default function Landing() {
 
           <motion.div initial={{ opacity:0, y:18 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.9, delay:1.1 }}
             className="flex flex-col sm:flex-row gap-4 justify-center">
-            <motion.button onClick={() => go("chat")}
+            <motion.button onClick={() => navigate("/oracle")}
               className="px-12 py-4 text-sm tracking-[0.28em] uppercase font-semibold"
               style={{ fontFamily:"Jost,sans-serif", background:"#C68835", color:"#0C0B0A", boxShadow:"0 0 20px rgba(198,136,53,0.15)",
                 clipPath:"polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%)" }}

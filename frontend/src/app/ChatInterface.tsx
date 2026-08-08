@@ -14,7 +14,7 @@ interface Message {
   ts: Date;
 }
 
-const SUGGESTED = ["Tell me about the Spice Melange", "Who were the Fremen?", "Describe Arrakis", "The Litany Against Fear of Bene Gesserit"];
+const SUGGESTED = ["Tell me about the Spice Melange", "Who were the Fremen?", "Describe Arrakis", "Famous Saying of Zensunni"];
 
 function Typing() {
   return (
