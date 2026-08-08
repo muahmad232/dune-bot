@@ -642,7 +642,7 @@ export default function Landing() {
                 clipPath:"polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%)" }}
               whileHover={{ background:"rgba(214,162,74,0.08)", borderColor:"#F2C76B", boxShadow:"0 0 15px rgba(214,162,74,0.15)", y:-2 }}
               whileTap={{ scale:0.97 }}>
-              Summon Omnius
+              Explore Lore
             </motion.button>
           </motion.div>
         </motion.div>

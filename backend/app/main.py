@@ -102,7 +102,13 @@ app.include_router(voice_router.router, prefix="/voice", tags=["Voice"])
 
 @app.get("/health", tags=["Health"])
 async def health_check():
-    """Quick health check — verifies all services are up."""
+    """Simple health check for load balancers."""
+    return {"status": "ok"}
+
+
+@app.get("/health/detailed", tags=["Health"])
+async def health_detailed():
+    """Detailed health check — verifies all services are up."""
     from app.models.schemas import HealthResponse
     return HealthResponse(
         status="ok" if all([

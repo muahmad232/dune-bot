@@ -118,10 +118,13 @@ class Retriever:
             chunks = await self._search_quotes(search_query, query_embedding, n)
             # Supplement with book chunks if too few quotes found
             if len(chunks) < 3:
+                # Fetch more book chunks to increase chances of finding quotes
                 book_chunks = await self._search_books(
-                    search_query, query_embedding, n, book_filter
+                    search_query, query_embedding, n * 2, book_filter
                 )
-                chunks.extend(book_chunks)
+                # Ensure we only supplement with chunks that are explicitly marked as quotes
+                book_quote_chunks = [c for c in book_chunks if c.is_quote]
+                chunks.extend(book_quote_chunks[: (n - len(chunks))])
 
         # ── Narrative intent: books first ─────────────────────
         elif intent == "NARRATIVE_BOOK" or source_filter == "book":

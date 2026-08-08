@@ -61,7 +61,11 @@ def build_context(chunks: list[RetrievedChunk]) -> str:
             if chunk.chapter:
                 label += f", {chunk.chapter}"
             label += "]"
-            parts.append(f"{label}\n{chunk.text}")
+            
+            if chunk.is_quote:
+                parts.append(f"{label}\n\"{chunk.text}\"")
+            else:
+                parts.append(f"{label}\n{chunk.text}")
 
         elif chunk.source_type == "quote":
             label = f"[QUOTE from {chunk.book_title}"
