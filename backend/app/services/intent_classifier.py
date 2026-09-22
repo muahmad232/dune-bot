@@ -1,19 +1,4 @@
-"""
-Dune Chatbot — Intent Classifier
 
-Classifies user queries into one of 5 intents to route retrieval correctly.
-
-INTENT MAP:
-  QUOTE_REQUEST   → Retrieve from quotes table (inline, no separate endpoint)
-  FACTUAL_WIKI    → wiki_hybrid_search with higher keyword weight
-  NARRATIVE_BOOK  → book_hybrid_search with higher semantic weight
-  THEMATIC        → Both wiki + book search, merge results
-  GENERAL         → wiki_hybrid_search (default)
-
-Classification strategy:
-  1. Fast rule-based pass (regex signals) — handles ~90% of queries instantly
-  2. If ambiguous, call Groq with a single-token JSON classification prompt
-"""
 
 from __future__ import annotations
 
@@ -30,10 +15,6 @@ Intent = Literal[
     "THEMATIC",
     "GENERAL",
 ]
-
-# ──────────────────────────────────────────────
-# Rule-based signal patterns
-# ──────────────────────────────────────────────
 
 _QUOTE_PATTERNS = re.compile(
     r"\b(quote|quotes|said|saying|wrote|words of|epigraph|wisdom|mantra"
@@ -59,29 +40,15 @@ _THEMATIC_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 
-# ──────────────────────────────────────────────
-# RRF weight profiles per intent
-# These weight the semantic vs keyword contribution in Supabase RPCs.
-# (Not directly used in SQL — applied at retrieval merge time in retriever.py)
-# ──────────────────────────────────────────────
-
 INTENT_WEIGHTS: dict[Intent, dict[str, float]] = {
-    "QUOTE_REQUEST":  {"semantic": 0.5, "keyword": 0.5},   # balanced for quotes
-    "FACTUAL_WIKI":   {"semantic": 0.3, "keyword": 0.7},   # exact names matter most
-    "NARRATIVE_BOOK": {"semantic": 0.7, "keyword": 0.3},   # meaning over exact words
+    "QUOTE_REQUEST":  {"semantic": 0.5, "keyword": 0.5},
+    "FACTUAL_WIKI":   {"semantic": 0.3, "keyword": 0.7},
+    "NARRATIVE_BOOK": {"semantic": 0.7, "keyword": 0.3},
     "THEMATIC":       {"semantic": 0.65, "keyword": 0.35},
     "GENERAL":        {"semantic": 0.5,  "keyword": 0.5},
 }
 
-# ──────────────────────────────────────────────
-# Primary rule-based classifier
-# ──────────────────────────────────────────────
-
 def classify_intent_rules(query: str) -> Intent | None:
-    """
-    Fast regex-based classification.
-    Returns None if the query is ambiguous (triggers LLM fallback).
-    """
     q = query.strip()
 
     if _QUOTE_PATTERNS.search(q):
@@ -98,13 +65,8 @@ def classify_intent_rules(query: str) -> Intent | None:
     if factual and not narrative and not thematic:
         return "FACTUAL_WIKI"
 
-    # Multiple signals or no clear match → ambiguous
     return None
 
-
-# ──────────────────────────────────────────────
-# LLM fallback classifier (Groq)
-# ──────────────────────────────────────────────
 
 _CLASSIFICATION_SYSTEM_PROMPT = """
 You are a query intent classifier for a Dune universe chatbot.
@@ -122,15 +84,11 @@ No explanation. No other text.
 
 
 async def classify_intent_llm(query: str, groq_client) -> Intent:
-    """
-    LLM-based fallback classification using Groq.
-    Called only when rule-based classifier returns None.
-    """
     import json
 
     try:
         response = await groq_client.chat.completions.create(
-            model="llama-3.1-8b-instant",   # Use fast small model for classification
+            model="openai/gpt-oss-20b",
             messages=[
                 {"role": "system", "content": _CLASSIFICATION_SYSTEM_PROMPT},
                 {"role": "user", "content": f"Query: {query}"},
@@ -149,21 +107,7 @@ async def classify_intent_llm(query: str, groq_client) -> Intent:
         return "GENERAL"
 
 
-# ──────────────────────────────────────────────
-# Public interface
-# ──────────────────────────────────────────────
-
 async def classify_intent(query: str, groq_client=None) -> Intent:
-    """
-    Classify user query intent. Rule-based first; LLM fallback if ambiguous.
-
-    Args:
-        query: The raw user message.
-        groq_client: An async Groq client instance (required for LLM fallback).
-
-    Returns:
-        One of: QUOTE_REQUEST | FACTUAL_WIKI | NARRATIVE_BOOK | THEMATIC | GENERAL
-    """
     intent = classify_intent_rules(query)
     if intent is not None:
         logger.debug(f"Intent (rules): {intent!r} for query: {query[:60]!r}")

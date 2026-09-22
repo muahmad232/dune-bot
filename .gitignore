@@ -88,3 +88,7 @@ build/
 *.MOV
 *.avi
 *.mkv
+
+# ---------- Architecture Docs ----------
+backend_architecture.md
+frontend_architecture.md

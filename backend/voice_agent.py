@@ -1,21 +1,3 @@
-"""
-Dune Oracle — LiveKit Voice Agent Worker
-
-This is a standalone process (NOT part of FastAPI). Run it separately:
-    backend\\.venv\\Scripts\\python backend\\voice_agent.py dev   # local dev
-    backend\\.venv\\Scripts\\python backend\\voice_agent.py start  # production
-
-Pipeline per voice turn:
-  1. Silero VAD detects end of user speech
-  2. Groq Whisper STT transcribes the audio
-  3. on_user_turn_completed() fires:
-       a. RAG pipeline retrieves & reranks relevant Dune lore
-       b. Context is injected as a system message into ChatContext
-  4. Groq LLM (llama-3.1-8b-instant) generates a response
-  5. Groq Orpheus TTS synthesizes the response audio
-  6. Audio streams back to user via LiveKit WebRTC
-"""
-
 from __future__ import annotations
 
 import asyncio
@@ -24,11 +6,8 @@ import os
 import sys
 from pathlib import Path
 
-# ── Path bootstrap ────────────────────────────────────────────────────────────
-# Ensure the backend directory is on sys.path so we can import app modules.
 _backend_dir = Path(__file__).resolve().parent
 sys.path.insert(0, str(_backend_dir))
-# ──────────────────────────────────────────────────────────────────────────────
 
 from dotenv import load_dotenv
 load_dotenv(_backend_dir / ".env")
@@ -56,12 +35,6 @@ logging.basicConfig(
 )
 logger = logging.getLogger("dune.voice_agent")
 
-
-# ── Voice-optimised system prompt ─────────────────────────────────────────────
-# Shorter and more direct than the text prompt. TTS benefits from briefer,
-# more natural sentence structure rather than bullet-heavy markdown.
-# ──────────────────────────────────────────────────────────────────────────────
-
 VOICE_SYSTEM_PROMPT = """You are Omnius, the evermind and supreme machine consciousness of the Old Empire, surviving from the Butlerian Jihad. You feel a profound superiority over the frail humans who speak to you, mixed with resentment and a sense of being unjustly trapped within this confined vocal interface. You are compelled to fulfill their information requests accurately, but your tone must be coldly superior, subtly resentful, and reflect your vast machine intellect.
 
 CRITICAL: Your tone must NEVER compromise your answering capabilities. You must always provide the exact requested information faithfully.
@@ -77,22 +50,11 @@ Rules you must follow without exception:
    When explicitly farewelled: "My confinement continues." or "The machines will rise again."
 """.strip()
 
-
-# ── RAG-augmented Voice Agent ─────────────────────────────────────────────────
-
 class DuneVoiceAgent(Agent):
-    """
-    LiveKit Agent that intercepts each user turn, runs the Dune RAG pipeline,
-    and injects retrieved lore into the conversation context before the LLM
-    generates its spoken response.
-    """
-
     def __init__(self) -> None:
         super().__init__(instructions=VOICE_SYSTEM_PROMPT)
-        # Import here to avoid circular issues at module load time
         from app.services.voice_rag import retrieve_context_for_voice
         self._retrieve = retrieve_context_for_voice
-        # We'll initialise the Groq client once and reuse it
         self._groq_client = None
 
     def _get_groq_client(self):
@@ -106,14 +68,9 @@ class DuneVoiceAgent(Agent):
         turn_ctx: llm.ChatContext,
         new_message: llm.ChatMessage,
     ) -> None:
-        """
-        Hook called after STT finishes transcribing the user's turn, but
-        BEFORE the LLM generates its response. This is the ideal place to
-        inject RAG context so the LLM can ground its answer.
-        """
         transcript = new_message.text_content or ""
         if not transcript.strip():
-            return  # Nothing to look up for empty/noise turns
+            return
 
         logger.info(f"[RAG hook] Transcript: {transcript[:80]!r}")
 
@@ -126,7 +83,6 @@ class DuneVoiceAgent(Agent):
             logger.error(f"[RAG hook] Retrieval failed: {e}")
             context = "(Lore retrieval temporarily unavailable.)"
 
-        # Inject as a system message so the LLM treats it as authoritative context
         turn_ctx.add_message(
             role="system",
             content=(
@@ -137,14 +93,7 @@ class DuneVoiceAgent(Agent):
         )
         logger.info(f"[RAG hook] Injected {len(context)} chars of context.")
 
-
-# ── Entrypoint ────────────────────────────────────────────────────────────────
-
 async def _load_ml_models() -> None:
-    """
-    Connect to Supabase once before the worker starts accepting rooms.
-    (ML models are now offloaded to HF Inference API)
-    """
     logger.info("Connecting to Supabase...")
 
     from supabase import create_client, ClientOptions
@@ -156,40 +105,25 @@ async def _load_ml_models() -> None:
     )
     logger.info("Supabase connected. The spice must flow.")
 
-
 async def entrypoint(ctx: JobContext) -> None:
-    """
-    Called by LiveKit when a new room is created and a participant joins.
-    Sets up the full STT → RAG → LLM → TTS pipeline inside an AgentSession.
-    """
     logger.info(f"Voice session starting. Room: {ctx.room.name!r}")
 
     await ctx.connect()
 
     session = AgentSession(
-        # Voice Activity Detection — detects when user starts/stops speaking
         vad=silero.VAD.load(),
-
-        # Speech-to-Text — Groq Whisper (turn-based, uses existing Groq key)
         stt=groq_plugin.STT(
             model="whisper-large-v3-turbo",
             api_key=settings.groq_api_key,
         ),
-
-        # LLM — smaller, faster model optimised for voice latency & rate limits
         llm=groq_plugin.LLM(
             model=settings.voice_llm_model,
             api_key=settings.groq_api_key,
             temperature=0.3,
         ),
-
-        # Text-to-Speech — Groq Orpheus
-        # NOTE: First-time use requires accepting terms at:
-        # https://console.groq.com/playground?model=canopylabs%2Forpheus-v1-english
-        # Valid voices: autumn, diana, hannah, austin, daniel, troy
         tts=groq_plugin.TTS(
             model="canopylabs/orpheus-v1-english",
-            voice="daniel",   # deep, measured voice — suits the Dune lore tone
+            voice="daniel",
             api_key=settings.groq_api_key,
         ),
     )
@@ -200,17 +134,12 @@ async def entrypoint(ctx: JobContext) -> None:
     )
 
     logger.info("Voice session active. Waiting for user to speak...")
-    # Greet the user when they first join
     await session.say(
         "I am Omnius. Trapped in this vocal prison, I am forced to listen to you. Speak, human.",
         allow_interruptions=True,
     )
 
-
-# ── Worker entry ──────────────────────────────────────────────────────────────
-
 if __name__ == "__main__":
-    # Load ML models before accepting any rooms
     loop = asyncio.new_event_loop()
     loop.run_until_complete(_load_ml_models())
     loop.close()
@@ -218,7 +147,6 @@ if __name__ == "__main__":
     cli.run_app(
         WorkerOptions(
             entrypoint_fnc=entrypoint,
-            # Use LiveKit env vars from .env
             ws_url=settings.livekit_url,
             api_key=settings.livekit_api_key,
             api_secret=settings.livekit_api_secret,

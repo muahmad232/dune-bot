@@ -29,11 +29,11 @@ class Settings(BaseSettings):
     # ── Groq LLM ─────────────────────────────────────────────
     groq_api_key: str = Field(..., description="Groq Cloud API key")
     groq_model_primary: str = Field(default="llama-3.3-70b-versatile")
-    groq_model_fallback: str = Field(default="llama-3.1-8b-instant")
+    groq_model_fallback: str = Field(default="openai/gpt-oss-20b")
     groq_max_tokens: int = Field(default=1024)
     groq_temperature: float = Field(default=0.2)
     # Dedicated model for voice pipeline (smaller = lower latency + higher TPM)
-    voice_llm_model: str = Field(default="llama-3.1-8b-instant")
+    voice_llm_model: str = Field(default="openai/gpt-oss-20b")
 
     # ── LiveKit ───────────────────────────────────────────────
     livekit_url: str = Field(default="", description="LiveKit Cloud WSS URL")

@@ -1,4 +1,3 @@
-// src/app/services/api.ts
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 export interface ChatResponse {
@@ -37,7 +36,6 @@ export async function checkVoiceHealth(): Promise<boolean> {
   }
 }
 
-// Helper to handle Server-Sent Events for streaming chat
 export async function streamChat(
   message: string,
   sessionId: string | null | undefined,
@@ -65,7 +63,7 @@ export async function streamChat(
 
     buffer += decoder.decode(value, { stream: true });
     const lines = buffer.split('\n\n');
-    buffer = lines.pop() || ''; // Keep the last incomplete part
+    buffer = lines.pop() || '';
 
     for (const line of lines) {
       if (line.startsWith('data: ')) {
